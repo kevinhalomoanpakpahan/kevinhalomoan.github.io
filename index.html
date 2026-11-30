@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kevin Halomoan Pakpahan — Portofolio Teknik Geofisika</title>
+  <meta name="description" content="Portofolio Teknik Geofisika Kevin Halomoan Pakpahan (ITERA) — Eksplorasi Geolistrik ERT & IP, Pemodelan Inversi RES2DINV & IPI2WIN, serta Pemetaan Spasial QGIS & Surfer." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111a2e;
+      --bg-card-alt: #16223b;
+      --border: #223254;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.12);
+      --green: #34d399;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      height: auto;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: #0b1120;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 58px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card-alt);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #1e2e4f;
+      border-color: #385185;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061224;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      border-color: #7dd3fc;
+      color: #061224;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 40px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .avatar-wrap {
+      flex-shrink: 0;
+      width: 132px;
+      height: 172px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+    }
+
+    .hero-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      color: #ffffff;
+    }
+
+    .section-intro {
+      margin: 0 0 22px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .metric-box {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .metric-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .metric-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Tabs for Detailed Thesis Explanation */
+    .detail-panel {
+      margin-top: 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .tab-pane {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    .tab-pane h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .tab-pane ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    .tab-pane li {
+      margin-bottom: 6px;
+    }
+
+    /* Anomaly Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 520px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg-card-alt);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    tr.prospect-row td {
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .tag-prospect {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .tag-normal {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .fig-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fig-thumb {
+      position: relative;
+      background: #070c17;
+      height: 230px;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fig-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .fig-zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(11, 17, 32, 0.88);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .fig-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fig-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .fig-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    .fig-summary {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .fig-extra {
+      display: none;
+      margin: 0 0 12px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .fig-extra.open {
+      display: block;
+    }
+
+    .fig-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Experience & Skills */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .exp-item {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .exp-item:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 15px;
+    }
+
+    .exp-period {
+      font-size: 12.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .exp-org {
+      font-size: 13.5px;
+      color: var(--accent);
+      margin: 2px 0 6px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-row {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 14px;
+    }
+
+    .skill-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0 44px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .footer-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Modals (Lightbox & CV) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 8, 18, 0.9);
+      padding: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 900px;
+      margin: 20px auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--bg-card-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lightbox-img-wrap {
+      background: #050912;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .lightbox-img-wrap img {
+      margin: 0 auto;
+      max-height: 72vh;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Printable ATS CV Sheet */
+    .cv-sheet {
+      background: #ffffff;
+      color: #111827;
+      padding: 28px 32px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .cv-sheet h3 {
+      margin: 0 0 2px;
+      font-size: 20px;
+      color: #0f172a;
+    }
+
+    .cv-sheet .cv-sub {
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .cv-sheet h4 {
+      margin: 14px 0 6px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f172a;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+    }
+
+    .cv-sheet p, .cv-sheet ul {
+      margin: 0 0 8px;
+      color: #1e293b;
+    }
+
+    .cv-sheet ul {
+      padding-left: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid {
+        flex-direction: column;
+      }
+      .avatar-wrap {
+        width: 120px;
+        height: 156px;
+      }
+      h1 {
+        font-size: 23px;
+      }
+      .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .cv-sheet {
+        padding: 18px;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cvModal, #cvModal * {
+        visibility: visible;
+      }
+      #cvModal {
+        position: static;
+        background: #ffffff;
+        padding: 0;
+        display: block !important;
+      }
+      #cvModal .modal-dialog {
+        border: none;
+        margin: 0;
+        max-width: 100%;
+      }
+      #cvModal .modal-header, #cvModal .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">Kevin Halomoan <span>Pakpahan</span></div>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#riset">Tugas Akhir</a>
+        <a href="#galeri">Visual Hasil</a>
+        <a href="#pengalaman">Pengalaman &amp; Keahlian</a>
+        <a href="#kontak">Kontak</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openCvModal()">Unduh CV</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Profil -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="avatar-wrap">
+          <img src="./foto-profil.jpg" alt="Foto Profil Kevin Halomoan Pakpahan" />
+        </div>
+        <div class="hero-body">
+          <span class="badge">Sarjana (S1) Teknik Geofisika • ITERA</span>
+          <h1>Kevin Halomoan Pakpahan</h1>
+          <p class="subtitle">Eksplorasi Geofisika (ERT, IP, VES) &amp; Pemetaan Spasial (QGIS, Surfer)</p>
+          <p class="hero-desc">
+            Lulusan S1 Teknik Geofisika Institut Teknologi Sumatera (ITERA) dengan fokus pada pengolahan data geolistrik (<em>Electrical Resistivity Tomography</em>, <em>Induced Polarization</em>, dan <em>Vertical Electrical Sounding</em>) serta pemetaan geologi-spasial untuk karakterisasi bawah permukaan dan eksplorasi mineral.
+          </p>
+          <div class="hero-meta">
+            <span>Lokasi: Lampung Selatan, Lampung</span>
+            <span>Email: kevinhalomoanpakpahan@gmail.com</span>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="openCvModal()">Unduh / Cetak CV (PDF)</button>
+            <a href="#galeri" class="btn">Lihat Hasil Penelitian</a>
+            <button type="button" class="btn" id="copyEmailBtn" onclick="copyEmail()">Salin Email</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studi Kasus Utama: Tugas Akhir -->
+    <section id="riset">
+      <div class="container">
+        <div class="section-label">01 // Penelitian Utama (Tugas Akhir)</div>
+        <h2>Identifikasi Zona Prospek Mineralisasi Bijih Besi (ERT &amp; IP)</h2>
+        <p class="section-intro">
+          <strong>Judul Skripsi:</strong> Penerapan <em>Electrical Resistivity Tomography</em> dan <em>Induced Polarization</em> untuk Identifikasi Zona Prospek Mineralisasi Bijih Besi di Desa Penuntungan, Kecamatan Penanggalan, Kota Subulussalam, Provinsi Aceh.
+        </p>
+
+        <div class="card">
+          <p style="margin-top:0; color: var(--text-muted);">
+            Penelitian ini menganalisis data sekunder geolistrik dan polarisasi terimbas tahun 2008 dari Badan Riset dan Inovasi Nasional (BRIN) pada 4 lintasan konfigurasi <strong>Wenner-Alpha</strong> (<code>TM01</code>–<code>TM04</code>) yang berada pada satuan geologi <strong>Formasi Kluet (Puk)</strong>. Pemodelan inversi 2D dengan efek topografi dilakukan menggunakan <strong>RES2DINV</strong> untuk memetakan variasi resistivitas (&Omega;m) dan <em>chargeability</em> (msec).
+          </p>
+
+          <div class="metrics-row">
+            <div class="metric-box">
+              <div class="metric-val">4 Lintasan</div>
+              <div class="metric-lbl">TM01 – TM04 (Wenner-Alpha)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">8 Zona</div>
+              <div class="metric-lbl">Anomali Teridentifikasi</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">3 Kandidat</div>
+              <div class="metric-lbl">Zona Prospek (TM03 &amp; TM04)</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">UTM 47N</div>
+              <div class="metric-lbl">Formasi Kluet (Puk), Aceh</div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-sm" id="toggleDetailBtn" onclick="toggleDetailPanel()">
+            Buka Penjelasan Detail &amp; Tabel 8 Zona Anomali
+          </button>
+
+          <div class="detail-panel" id="detailPanel" style="display:none;">
+            <div class="tab-bar">
+              <button type="button" class="tab-btn active" onclick="switchTab('tab-metode', this)">1. Alur Metodologi</button>
+              <button type="button" class="tab-btn" onclick="switchTab('tab-tabel', this)">2. Tabel 8 Zona Anomali</button>
+              <button type="button" class="tab-btn" onclick="switchTab('tab-geologi', this)">3. Korelasi Geologi &amp; Kesimpulan</button>
+            </div>
+
+            <div id="tab-metode" class="tab-pane active">
+              <h4>Tahapan Pengolahan &amp; Pemodelan Data</h4>
+              <ul>
+                <li><strong>Inventarisasi &amp; Pra-pengolahan:</strong> Validasi koordinat titik awal–akhir lintasan (<code>TM01</code> hingga <code>TM04</code>), nilai spasi elektroda konfigurasi Wenner-Alpha, serta penataan format input data resistivitas semu dan <em>chargeability</em> di Microsoft Excel.</li>
+                <li><strong>Inversi 2D dengan Topografi (RES2DINV):</strong> Pemodelan inversi simultan penampang resistivitas dan <em>chargeability</em> hingga Iterasi ke-5 dengan menyertakan data elevasi lintasan untuk meminimalkan distorsi topografi.</li>
+                <li><strong>Integrasi Geologi &amp; Spasial (QGIS):</strong> Digitasi dan tumpang susun (<em>overlay</em>) posisi anomali bawah permukaan terhadap Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang (skala 1:250.000) serta DEMNAS pada sistem proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).</li>
+              </ul>
+            </div>
+
+            <div id="tab-tabel" class="tab-pane">
+              <h4>Rekapitulasi Parameter Fisis &amp; Interpretasi 8 Zona Anomali</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Kode Zona</th>
+                      <th>Resistivitas (&Omega;m)</th>
+                      <th>Chargeability (msec)</th>
+                      <th>Interpretasi Bawah Permukaan</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>TM01_A1</strong></td>
+                      <td>318 – 1.008</td>
+                      <td>10 – 20</td>
+                      <td><span class="tag-normal">Batuan induk kompak</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>TM01_A2</strong></td>
+                      <td>1.008 – 3.193</td>
+                      <td>10 – 20</td>
+                      <td><span class="tag-normal">Batuan induk kompak</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>TM01_A3</strong></td>
+                      <td>1.008 – 3.193</td>
+                      <td>20 – 40</td>
+                      <td><span class="tag-normal">Indikasi lemah</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>TM02_A1</strong></td>
+                      <td>100 – 318</td>
+                      <td>10 – 20</td>
+                      <td><span class="tag-normal">Indikasi lemah</span></td>
+                    </tr>
+                    <tr class="prospect-row">
+                      <td><strong>TM03_A1</strong></td>
+                      <td>31,7 – 100</td>
+                      <td>40 – 100</td>
+                      <td><span class="tag-prospect">Kandidat zona prospek</span></td>
+                    </tr>
+                    <tr class="prospect-row">
+                      <td><strong>TM03_A2</strong></td>
+                      <td>100 – 318</td>
+                      <td>20 – 40</td>
+                      <td><span class="tag-prospect">Kandidat zona prospek</span></td>
+                    </tr>
+                    <tr class="prospect-row">
+                      <td><strong>TM04_A1</strong></td>
+                      <td>10 – 31,7</td>
+                      <td>40 – 100</td>
+                      <td><span class="tag-prospect">Kandidat zona prospek</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>TM04_A2</strong></td>
+                      <td>31,7 – 100</td>
+                      <td>40 – 100</td>
+                      <td><span class="tag-normal">Indikasi lemah–sedang</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="tab-geologi" class="tab-pane">
+              <h4>Korelasi Spasial &amp; Batasan Interpretasi</h4>
+              <ul>
+                <li><strong>Kontras Fisis Mineralisasi:</strong> Zona kandidat prospek (<code>TM03_A1</code>, <code>TM03_A2</code>, dan <code>TM04_A1</code>) dicirikan oleh kombinasi nilai resistivitas rendah hingga sedang (10–318 &Omega;m) yang berimpit dengan nilai <em>chargeability</em> tinggi (20–100 msec).</li>
+                <li><strong>Pola Sebaran Spasial:</strong> Zona prospek terkonsentrasi pada segmen lintasan <code>TM03</code>–<code>TM04</code> di bagian tengah–timur laut area survei serta berkorelasi secara spasial dengan jalur kelurusan <code>K01</code> dan <code>K02</code> pada Formasi Kluet (<code>Puk</code>).</li>
+                <li><strong>Rekomendasi Teknis:</strong> Hasil interpretasi geofisika bersifat indikatif sehingga memerlukan verifikasi lanjutan melalui pemetaan geologi detail permukaan, pengeboran inti, serta analisis petrografi maupun geokimia.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri Hasil Penelitian -->
+    <section id="galeri">
+      <div class="container">
+        <div class="section-label">02 // Visual Hasil Pengolahan Data</div>
+        <h2>Penampang Inversi, Peta Spasial &amp; Poster Ilmiah</h2>
+        <p class="section-intro">
+          Klik gambar untuk memperbesar tampilan resolusi penuh, atau klik tombol detail di bawah masing-masing kartu untuk membaca keterangan parameter teknisnya.
+        </p>
+
+        <div class="gallery-grid">
+          <!-- Item 1 -->
+          <article class="fig-card">
+            <div class="fig-thumb" onclick="openLightbox('./penampang-tm04.jpg', 'Penampang 2D Resistivitas & Chargeability Lintasan TM 04', 'Hasil pemodelan inversi 2D dengan efek topografi menggunakan RES2DINV (Iterasi 5). Penampang atas menunjukkan distribusi resistivitas (Abs. error = 27,5%) dan penampang bawah menunjukkan distribusi chargeability (Abs. error = 8,4%), memperlihatkan anomali konduktif dengan chargeability tinggi pada segmen tengah lintasan (zona TM04_A1).')">
+              <img src="./penampang-tm04.jpg" alt="Penampang 2D Resistivitas dan Chargeability TM 04" loading="lazy" />
+              <span class="fig-zoom-hint">Klik Perbesar</span>
+            </div>
+            <div class="fig-body">
+              <div class="fig-tag">RES2DINV • Inversi 2D ERT &amp; IP</div>
+              <h3 class="fig-title">Penampang 2D Resistivitas &amp; Chargeability TM 04</h3>
+              <p class="fig-summary">
+                Model inversi 2D dengan topografi pada lintasan TM 04 yang memperlihatkan korelasi zona resistivitas rendah (10–31,7 &Omega;m) dan <em>chargeability</em> tinggi (40–100 msec).
+              </p>
+              <div class="fig-extra" id="extra-1">
+                <strong>Catatan Teknis:</strong> Pemodelan dijalankan hingga Iterasi 5 (<em>Abs. error</em> resistivitas 27,5% dan IP 8,4%) pada bentangan sepanjang ~220 m dengan elevasi 280–325 mdpl. Anomali utama <code>TM04_A1</code> terdeteksi pada jarak horizontal ~80–130 m di kedalaman sekitar 15–30 m di bawah permukaan.
+              </div>
+              <div class="fig-actions">
+                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-1', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./penampang-tm04.jpg', 'Penampang 2D Resistivitas & Chargeability Lintasan TM 04', 'Hasil pemodelan inversi 2D dengan efek topografi menggunakan RES2DINV (Iterasi 5). Penampang atas menunjukkan distribusi resistivitas (Abs. error = 27,5%) dan penampang bawah menunjukkan distribusi chargeability (Abs. error = 8,4%).')">Perbesar Gambar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="fig-card">
+            <div class="fig-thumb" onclick="openLightbox('./peta-geologi.jpg', 'Peta Geologi Daerah Penelitian (Desa Penuntungan, Aceh)', 'Peta geologi regional dan lokal diolah menggunakan QGIS pada sistem koordinat WGS 84 / UTM Zone 47N (EPSG:32647), bersumber dari Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang skala 1:250.000 (Aldiss dkk., 1983) serta DEMNAS BIG.')">
+              <img src="./peta-geologi.jpg" alt="Peta Geologi Daerah Penelitian" loading="lazy" />
+              <span class="fig-zoom-hint">Klik Perbesar</span>
+            </div>
+            <div class="fig-body">
+              <div class="fig-tag">QGIS • Pemetaan Geologi Regional</div>
+              <h3 class="fig-title">Peta Geologi Daerah Penelitian</h3>
+              <p class="fig-summary">
+                Peta sebaran formasi batuan sekitar lokasi survei yang menunjukkan keberadaan lintasan geolistrik berada pada satuan <strong>Formasi Kluet (Puk)</strong>.
+              </p>
+              <div class="fig-extra" id="extra-2">
+                <strong>Catatan Teknis:</strong> Mengintegrasikan batas satuan batuan (<em>Kluet Formation</em>, <em>Sibolga Formation</em>, <em>Barus Formation</em>, <em>Tutut Formation</em>, <em>Toba Tuffs</em>, dan <em>Younger Alluvium</em>) beserta <em>inset</em> posisi 4 lintasan geolistrik dan peta indeks Pulau Sumatra.
+              </div>
+              <div class="fig-actions">
+                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-2', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./peta-geologi.jpg', 'Peta Geologi Daerah Penelitian (Desa Penuntungan, Aceh)', 'Peta geologi regional dan lokal diolah menggunakan QGIS pada sistem koordinat WGS 84 / UTM Zone 47N (EPSG:32647), bersumber dari Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang skala 1:250.000 (Aldiss dkk., 1983) serta DEMNAS BIG.')">Perbesar Gambar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3 -->
+          <article class="fig-card">
+            <div class="fig-thumb" onclick="openLightbox('./peta-lintasan.jpg', 'Peta Lokasi Penelitian dan Desain Lintasan Geolistrik', 'Layout desain akuisisi 4 lintasan geolistrik (TM01, TM02, TM03, TM04) di Desa Penuntungan, Aceh dengan informasi kontur topografi, jaringan sungai, jalan, titik awal-akhir lintasan, dan peta indeks.')">
+              <img src="./peta-lintasan.jpg" alt="Layout Peta Penelitian dan Desain Akuisisi" loading="lazy" />
+              <span class="fig-zoom-hint">Klik Perbesar</span>
+            </div>
+            <div class="fig-body">
+              <div class="fig-tag">QGIS • Desain Lintasan &amp; Topografi</div>
+              <h3 class="fig-title">Peta Lokasi &amp; Desain Lintasan Geolistrik</h3>
+              <p class="fig-summary">
+                Peta detail orientasi empat lintasan survei (<code>TM01</code>–<code>TM04</code>) berarah barat laut–tenggara pada rentang elevasi kontur 240–340 mdpl.
+              </p>
+              <div class="fig-extra" id="extra-3">
+                <strong>Catatan Teknis:</strong> Disusun di QGIS menggunakan data koordinat akuisisi BRIN (2008), Peta Rupabumi Indonesia (BIG skala 1:50.000), DEMNAS, dan OpenStreetMap pada proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).
+              </div>
+              <div class="fig-actions">
+                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-3', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./peta-lintasan.jpg', 'Peta Lokasi Penelitian dan Desain Lintasan Geolistrik', 'Layout desain akuisisi 4 lintasan geolistrik (TM01, TM02, TM03, TM04) di Desa Penuntungan, Aceh dengan informasi kontur topografi, jaringan sungai, jalan, titik awal-akhir lintasan, dan peta indeks.')">Perbesar Gambar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4 -->
+          <article class="fig-card">
+            <div class="fig-thumb" onclick="openLightbox('./poster-tugas-akhir.jpg', 'Poster Ilmiah Seminar Hasil Tugas Akhir — ITERA', 'Ringkasan visual keseluruhan penelitian Tugas Akhir meliputi latar belakang, tujuan, diagram alir pengolahan data, peta geologi, peta desain lintasan, penampang terpadu TM01–TM04, peta korelasi anomali, tabel 8 zona anomali, dan kesimpulan.')">
+              <img src="./poster-tugas-akhir.jpg" alt="Poster Tugas Akhir Kevin Halomoan Pakpahan" loading="lazy" />
+              <span class="fig-zoom-hint">Klik Perbesar</span>
+            </div>
+            <div class="fig-body">
+              <div class="fig-tag">Seminar Hasil • Poster Ilmiah</div>
+              <h3 class="fig-title">Poster Ilmiah Tugas Akhir (TM01–TM04)</h3>
+              <p class="fig-summary">
+                Poster sintesis hasil penelitian yang memuat seluruh penampang inversi terpadu lintasan <code>TM01</code> sampai <code>TM04</code> serta peta korelasi jalur prospek <code>K01</code>–<code>K02</code>.
+              </p>
+              <div class="fig-extra" id="extra-4">
+                <strong>Catatan Teknis:</strong> Merangkum perbandingan visual seluruh lintasan (<code>TM01</code> hingga <code>TM04</code>), peta korelasi anomali hasil interpretasi geolistrik, serta tabel kuantitatif 8 zona anomali yang dipresentasikan pada Seminar Hasil Program Studi Teknik Geofisika ITERA.
+              </div>
+              <div class="fig-actions">
+                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-4', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./poster-tugas-akhir.jpg', 'Poster Ilmiah Seminar Hasil Tugas Akhir — ITERA', 'Ringkasan visual keseluruhan penelitian Tugas Akhir meliputi latar belakang, tujuan, diagram alir pengolahan data, peta geologi, peta desain lintasan, penampang terpadu TM01–TM04, peta korelasi anomali, tabel 8 zona anomali, dan kesimpulan.')">Perbesar Gambar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman & Keahlian -->
+    <section id="pengalaman">
+      <div class="container two-col">
+        <div>
+          <div class="section-label">03 // Pendidikan &amp; Pengalaman</div>
+          <h2>Rekam Jejak Akademik</h2>
+          <div class="card">
+            <div class="exp-item">
+              <div class="exp-head">
+                <span class="exp-title">S1 Teknik Geofisika</span>
+                <span class="exp-period">Lulus 2026</span>
+              </div>
+              <div class="exp-org">Institut Teknologi Sumatera (ITERA)</div>
+              <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
+                Menyelesaikan studi sarjana dengan penelitian Tugas Akhir berfokus pada integrasi metode geolistrik 2D (ERT) dan polarisasi terimbas (IP) untuk eksplorasi mineralisasi bijih besi.
+              </p>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-head">
+                <span class="exp-title">Kerja Praktik (KP) — Pengolahan Data VES 1D</span>
+                <span class="exp-period">Program Sarjana</span>
+              </div>
+              <div class="exp-org">Pemodelan Geolistrik 1D (IPI2WIN)</div>
+              <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
+                Melakukan pengolahan data lapangan <em>Vertical Electrical Sounding</em> (VES) 1D dan pencocokan kurva berlapis menggunakan perangkat lunak <strong>IPI2WIN</strong> untuk mengestimasi kedalaman dan ketebalan lapisan bawah permukaan.
+              </p>
+            </div>
+
+            <div class="exp-item">
+              <div class="exp-head">
+                <span class="exp-title">Badan Pengurus Harian (BPH)</span>
+                <span class="exp-period">2025 / 2026</span>
+              </div>
+              <div class="exp-org">HMTG "Mayapada" ITERA</div>
+              <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
+                Berperan aktif dalam kepengurusan harian himpunan mahasiswa Teknik Geofisika, mendukung koordinasi kegiatan akademik, keorganisasian, dan dokumentasi program kerja.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-label">04 // Perangkat Lunak Teknis</div>
+          <h2>Keahlian Pengolahan &amp; Pemetaan</h2>
+          <div class="card skill-list">
+            <div class="skill-row">
+              <div class="skill-name">RES2DINV</div>
+              <div class="skill-desc">Inversi 2D data <em>Electrical Resistivity Tomography</em> (ERT) dan <em>Induced Polarization</em> (IP) dengan koreksi topografi.</div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">IPI2WIN</div>
+              <div class="skill-desc">Inversi dan pemodelan kurva <em>Vertical Electrical Sounding</em> (VES) 1D untuk identifikasi perlapisan bawah permukaan.</div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">QGIS</div>
+              <div class="skill-desc">Digitasi peta geologi, analisis DEM, korelasi spasial anomali, dan pembuatan <em>layout</em> peta standar kartografi (UTM).</div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">Surfer</div>
+              <div class="skill-desc">Pembuatan peta kontur, <em>gridding</em> data spasial, dan visualisasi penampang distribusi parameter geofisika.</div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-name">Microsoft Excel</div>
+              <div class="skill-desc">Tabulasi data pengukuran lapangan, perhitungan faktor geometri, pembersihan data (<em>QC</em>), dan persiapan format input inversi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Kontak -->
+  <footer id="kontak">
+    <div class="container footer-box">
+      <div>
+        <strong style="color:#ffffff;">Kevin Halomoan Pakpahan</strong> — S1 Teknik Geofisika (ITERA)<br />
+        Email: <a href="mailto:kevinhalomoanpakpahan@gmail.com">kevinhalomoanpakpahan@gmail.com</a> • Lampung Selatan, Lampung
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openCvModal()">Unduh / Cetak CV (PDF)</button>
+        <a href="mailto:kevinhalomoanpakpahan@gmail.com" class="btn btn-sm">Kirim Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox Gambar -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" onclick="closeBackdrop(event, 'lightboxModal')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title" id="lightboxTitle">Judul Gambar</div>
+        <button type="button" class="modal-close" onclick="closeModal('lightboxModal')">Tutup &times;</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="Pratinjau Gambar Penelitian" />
+      </div>
+      <div class="lightbox-caption" id="lightboxDesc"></div>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau & Unduh CV (ATS Ready) -->
+  <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" onclick="closeBackdrop(event, 'cvModal')">
+    <div class="modal-dialog">
+      <div class="modal-header no-print">
+        <div class="modal-title" id="cvModalTitle">Ringkasan CV (Siap Simpan ke PDF / Cetak)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadOrPrintCv()">Simpan / Cetak PDF</button>
+          <button type="button" class="modal-close" onclick="closeModal('cvModal')">Tutup &times;</button>
+        </div>
+      </div>
+
+      <div class="cv-sheet">
+        <h3>KEVIN HALOMOAN PAKPAHAN</h3>
+        <div class="cv-sub">
+          Sarjana (S1) Teknik Geofisika • Lampung Selatan, Provinsi Lampung<br />
+          Email: kevinhalomoanpakpahan@gmail.com
+        </div>
+
+        <h4>Ringkasan Profesional</h4>
+        <p>
+          Lulusan Sarjana Teknik Geofisika Institut Teknologi Sumatera (ITERA) dengan kompetensi teknis pada akuisisi dan pengolahan data geolistrik (2D ERT, <em>Induced Polarization</em>, dan 1D VES) serta pemetaan geologi-spasial menggunakan RES2DINV, IPI2WIN, QGIS, Surfer, dan Microsoft Excel.
+        </p>
+
+        <h4>Pendidikan</h4>
+        <p>
+          <strong>Institut Teknologi Sumatera (ITERA)</strong> — S1 Teknik Geofisika (Fakultas Teknologi Industri)<br />
+          <em>Tugas Akhir:</em> Penerapan Electrical Resistivity Tomography dan Induced Polarization untuk Identifikasi Zona Prospek Mineralisasi Bijih Besi di Desa Penuntungan, Aceh.
+        </p>
+
+        <h4>Pengalaman Penelitian &amp; Akademik</h4>
+        <ul>
+          <li><strong>Penelitian Tugas Akhir (ERT &amp; IP — Desa Penuntungan, Aceh):</strong> Melakukan pra-pengolahan data sekunder BRIN (4 lintasan konfigurasi Wenner-Alpha), inversi 2D dengan efek topografi di RES2DINV, serta korelasi spasial dengan Peta Geologi Formasi Kluet (UTM Zone 47N) di QGIS; mengidentifikasi 8 zona anomali dengan 3 kandidat zona prospek (TM03_A1, TM03_A2, TM04_A1).</li>
+          <li><strong>Kerja Praktik (Pengolahan Data Geolistrik 1D):</strong> Mengolah dan memodelkan kurva <em>Vertical Electrical Sounding</em> (VES) menggunakan perangkat lunak IPI2WIN untuk interpretasi struktur perlapisan bawah permukaan.</li>
+          <li><strong>Badan Pengurus Harian (BPH) HMTG "Mayapada" ITERA (2025/2026):</strong> Mengoordinasikan pelaksanaan program kerja organisasi dan administrasi kemahasiswaan Teknik Geofisika.</li>
+        </ul>
+
+        <h4>Keahlian Perangkat Lunak</h4>
+        <p>
+          <strong>Geofisika &amp; Pemetaan:</strong> RES2DINV, IPI2WIN, QGIS, Surfer, Microsoft Excel.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyEmail() {
+      var email = "kevinhalomoanpakpahan@gmail.com";
+      var btn = document.getElementById("copyEmailBtn");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          btn.textContent = "Email Tersalin!";
+          setTimeout(function () { btn.textContent = "Salin Email"; }, 2000);
+        });
+      } else {
+        window.prompt("Salin alamat email berikut:", email);
+      }
+    }
+
+    function toggleDetailPanel() {
+      var panel = document.getElementById("detailPanel");
+      var btn = document.getElementById("toggleDetailBtn");
+      var isHidden = panel.style.display === "none";
+      panel.style.display = isHidden ? "block" : "none";
+      btn.textContent = isHidden
+        ? "Sembunyikan Penjelasan Detail"
+        : "Buka Penjelasan Detail & Tabel 8 Zona Anomali";
+    }
+
+    function switchTab(tabId, clickedBtn) {
+      var panes = document.querySelectorAll(".tab-pane");
+      var btns = document.querySelectorAll(".tab-btn");
+      for (var i = 0; i < panes.length; i++) panes[i].classList.remove("active");
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove("active");
+      document.getElementById(tabId).classList.add("active");
+      clickedBtn.classList.add("active");
+    }
+
+    function toggleExtra(extraId, btn) {
+      var box = document.getElementById(extraId);
+      var isOpen = box.classList.toggle("open");
+      btn.textContent = isOpen ? "Tutup Detail" : "Detail Teknis";
+    }
+
+    function openLightbox(src, title, desc) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxTitle").textContent = title;
+      document.getElementById("lightboxDesc").textContent = desc;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function openCvModal() {
+      document.getElementById("cvModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeBackdrop(event, id) {
+      if (event.target && event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    function downloadOrPrintCv() {
+      // Cek apakah file CV_Kevin_Halomoan_Pakpahan.pdf tersedia di folder yang sama; jika tidak, buka dialog Simpan sebagai PDF
+      fetch("./CV_Kevin_Halomoan_Pakpahan.pdf", { method: "HEAD" })
+        .then(function (res) {
+          if (res.ok) {
+            var a = document.createElement("a");
+            a.href = "./CV_Kevin_Halomoan_Pakpahan.pdf";
+            a.download = "CV_Kevin_Halomoan_Pakpahan.pdf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          } else {
+            window.print();
+          }
+        })
+        .catch(function () {
+          window.print();
+        });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeModal("lightboxModal");
+        closeModal("cvModal");
+      }
+    });
+  </script>
+</body>
+</html>
