@@ -101,7 +101,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       font-size: 13.5px;
     }
@@ -114,6 +114,39 @@
     .nav-links a:hover {
       color: var(--text);
       text-decoration: none;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      letter-spacing: 0.4px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #061224;
     }
 
     /* Buttons */
@@ -752,11 +785,15 @@
     <div class="container topbar-inner">
       <div class="brand">Kevin Halomoan <span>Pakpahan</span></div>
       <nav class="nav-links" aria-label="Navigasi Utama">
-        <a href="#riset">Tugas Akhir</a>
-        <a href="#galeri">Visual Hasil</a>
-        <a href="#pengalaman">Pengalaman &amp; Keahlian</a>
-        <a href="#kontak">Kontak</a>
-        <button type="button" class="btn btn-primary btn-sm" onclick="openCvModal()">Unduh CV</button>
+        <a href="#riset" data-i18n="nav_thesis">Tugas Akhir</a>
+        <a href="#galeri" data-i18n="nav_gallery">Visual Hasil</a>
+        <a href="#pengalaman" data-i18n="nav_exp">Pengalaman &amp; Keahlian</a>
+        <a href="#kontak" data-i18n="nav_contact">Kontak</a>
+        <div class="lang-switch" role="group" aria-label="Pilih Bahasa / Select Language">
+          <button type="button" class="lang-btn active" id="langBtnId" onclick="setLanguage('id')">ID</button>
+          <button type="button" class="lang-btn" id="langBtnEn" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-i18n="nav_cv" onclick="openCvModal()">Unduh CV</button>
       </nav>
     </div>
   </header>
@@ -769,19 +806,19 @@
           <img src="./foto-profil.jpg" alt="Foto Profil Kevin Halomoan Pakpahan" />
         </div>
         <div class="hero-body">
-          <span class="badge">Sarjana (S1) Teknik Geofisika • ITERA</span>
+          <span class="badge" data-i18n="hero_badge">Sarjana (S1) Teknik Geofisika • ITERA</span>
           <h1>Kevin Halomoan Pakpahan</h1>
-          <p class="subtitle">Eksplorasi Geofisika (ERT, IP, VES) &amp; Pemetaan Spasial (QGIS, Surfer)</p>
-          <p class="hero-desc">
+          <p class="subtitle" data-i18n="hero_subtitle">Eksplorasi Geofisika (ERT, IP, VES) &amp; Pemetaan Spasial (QGIS, Surfer)</p>
+          <p class="hero-desc" data-i18n-html="hero_desc">
             Lulusan S1 Teknik Geofisika Institut Teknologi Sumatera (ITERA) dengan fokus pada pengolahan data geolistrik (<em>Electrical Resistivity Tomography</em>, <em>Induced Polarization</em>, dan <em>Vertical Electrical Sounding</em>) serta pemetaan geologi-spasial untuk karakterisasi bawah permukaan dan eksplorasi mineral.
           </p>
           <div class="hero-meta">
-            <span>Lokasi: Lampung Selatan, Lampung</span>
+            <span data-i18n="hero_loc">Lokasi: Lampung Selatan, Lampung</span>
             <span>Email: kevinhalomoanpakpahan@gmail.com</span>
           </div>
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" onclick="openCvModal()">Unduh / Cetak CV (PDF)</button>
-            <a href="#galeri" class="btn">Lihat Hasil Penelitian</a>
+            <button type="button" class="btn btn-primary" data-i18n="btn_download_cv" onclick="openCvModal()">Unduh / Cetak CV (PDF)</button>
+            <a href="#galeri" class="btn" data-i18n="btn_view_results">Lihat Hasil Penelitian</a>
             <button type="button" class="btn" id="copyEmailBtn" onclick="copyEmail()">Salin Email</button>
           </div>
         </div>
@@ -791,33 +828,33 @@
     <!-- Studi Kasus Utama: Tugas Akhir -->
     <section id="riset">
       <div class="container">
-        <div class="section-label">01 // Penelitian Utama (Tugas Akhir)</div>
-        <h2>Identifikasi Zona Prospek Mineralisasi Bijih Besi (ERT &amp; IP)</h2>
-        <p class="section-intro">
+        <div class="section-label" data-i18n="sec1_label">01 // Penelitian Utama (Tugas Akhir)</div>
+        <h2 data-i18n="sec1_title">Identifikasi Zona Prospek Mineralisasi Bijih Besi (ERT &amp; IP)</h2>
+        <p class="section-intro" data-i18n-html="sec1_intro">
           <strong>Judul Skripsi:</strong> Penerapan <em>Electrical Resistivity Tomography</em> dan <em>Induced Polarization</em> untuk Identifikasi Zona Prospek Mineralisasi Bijih Besi di Desa Penuntungan, Kecamatan Penanggalan, Kota Subulussalam, Provinsi Aceh.
         </p>
 
         <div class="card">
-          <p style="margin-top:0; color: var(--text-muted);">
+          <p style="margin-top:0; color: var(--text-muted);" data-i18n-html="sec1_body">
             Penelitian ini menganalisis data sekunder geolistrik dan polarisasi terimbas tahun 2008 dari Badan Riset dan Inovasi Nasional (BRIN) pada 4 lintasan konfigurasi <strong>Wenner-Alpha</strong> (<code>TM01</code>–<code>TM04</code>) yang berada pada satuan geologi <strong>Formasi Kluet (Puk)</strong>. Pemodelan inversi 2D dengan efek topografi dilakukan menggunakan <strong>RES2DINV</strong> untuk memetakan variasi resistivitas (&Omega;m) dan <em>chargeability</em> (msec).
           </p>
 
           <div class="metrics-row">
             <div class="metric-box">
-              <div class="metric-val">4 Lintasan</div>
-              <div class="metric-lbl">TM01 – TM04 (Wenner-Alpha)</div>
+              <div class="metric-val" data-i18n="m1_val">4 Lintasan</div>
+              <div class="metric-lbl" data-i18n="m1_lbl">TM01 – TM04 (Wenner-Alpha)</div>
             </div>
             <div class="metric-box">
-              <div class="metric-val">8 Zona</div>
-              <div class="metric-lbl">Anomali Teridentifikasi</div>
+              <div class="metric-val" data-i18n="m2_val">8 Zona</div>
+              <div class="metric-lbl" data-i18n="m2_lbl">Anomali Teridentifikasi</div>
             </div>
             <div class="metric-box">
-              <div class="metric-val">3 Kandidat</div>
-              <div class="metric-lbl">Zona Prospek (TM03 &amp; TM04)</div>
+              <div class="metric-val" data-i18n="m3_val">3 Kandidat</div>
+              <div class="metric-lbl" data-i18n="m3_lbl">Zona Prospek (TM03 &amp; TM04)</div>
             </div>
             <div class="metric-box">
               <div class="metric-val">UTM 47N</div>
-              <div class="metric-lbl">Formasi Kluet (Puk), Aceh</div>
+              <div class="metric-lbl" data-i18n="m4_lbl">Formasi Kluet (Puk), Aceh</div>
             </div>
           </div>
 
@@ -827,80 +864,80 @@
 
           <div class="detail-panel" id="detailPanel" style="display:none;">
             <div class="tab-bar">
-              <button type="button" class="tab-btn active" onclick="switchTab('tab-metode', this)">1. Alur Metodologi</button>
-              <button type="button" class="tab-btn" onclick="switchTab('tab-tabel', this)">2. Tabel 8 Zona Anomali</button>
-              <button type="button" class="tab-btn" onclick="switchTab('tab-geologi', this)">3. Korelasi Geologi &amp; Kesimpulan</button>
+              <button type="button" class="tab-btn active" data-i18n="tab1_btn" onclick="switchTab('tab-metode', this)">1. Alur Metodologi</button>
+              <button type="button" class="tab-btn" data-i18n="tab2_btn" onclick="switchTab('tab-tabel', this)">2. Tabel 8 Zona Anomali</button>
+              <button type="button" class="tab-btn" data-i18n="tab3_btn" onclick="switchTab('tab-geologi', this)">3. Korelasi Geologi &amp; Kesimpulan</button>
             </div>
 
             <div id="tab-metode" class="tab-pane active">
-              <h4>Tahapan Pengolahan &amp; Pemodelan Data</h4>
+              <h4 data-i18n="tab1_title">Tahapan Pengolahan &amp; Pemodelan Data</h4>
               <ul>
-                <li><strong>Inventarisasi &amp; Pra-pengolahan:</strong> Validasi koordinat titik awal–akhir lintasan (<code>TM01</code> hingga <code>TM04</code>), nilai spasi elektroda konfigurasi Wenner-Alpha, serta penataan format input data resistivitas semu dan <em>chargeability</em> di Microsoft Excel.</li>
-                <li><strong>Inversi 2D dengan Topografi (RES2DINV):</strong> Pemodelan inversi simultan penampang resistivitas dan <em>chargeability</em> hingga Iterasi ke-5 dengan menyertakan data elevasi lintasan untuk meminimalkan distorsi topografi.</li>
-                <li><strong>Integrasi Geologi &amp; Spasial (QGIS):</strong> Digitasi dan tumpang susun (<em>overlay</em>) posisi anomali bawah permukaan terhadap Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang (skala 1:250.000) serta DEMNAS pada sistem proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).</li>
+                <li data-i18n-html="tab1_li1"><strong>Inventarisasi &amp; Pra-pengolahan:</strong> Validasi koordinat titik awal–akhir lintasan (<code>TM01</code> hingga <code>TM04</code>), nilai spasi elektroda konfigurasi Wenner-Alpha, serta penataan format input data resistivitas semu dan <em>chargeability</em> di Microsoft Excel.</li>
+                <li data-i18n-html="tab1_li2"><strong>Inversi 2D dengan Topografi (RES2DINV):</strong> Pemodelan inversi simultan penampang resistivitas dan <em>chargeability</em> hingga Iterasi ke-5 dengan menyertakan data elevasi lintasan untuk meminimalkan distorsi topografi.</li>
+                <li data-i18n-html="tab1_li3"><strong>Integrasi Geologi &amp; Spasial (QGIS):</strong> Digitasi dan tumpang susun (<em>overlay</em>) posisi anomali bawah permukaan terhadap Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang (skala 1:250.000) serta DEMNAS pada sistem proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).</li>
               </ul>
             </div>
 
             <div id="tab-tabel" class="tab-pane">
-              <h4>Rekapitulasi Parameter Fisis &amp; Interpretasi 8 Zona Anomali</h4>
+              <h4 data-i18n="tab2_title">Rekapitulasi Parameter Fisis &amp; Interpretasi 8 Zona Anomali</h4>
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Kode Zona</th>
-                      <th>Resistivitas (&Omega;m)</th>
-                      <th>Chargeability (msec)</th>
-                      <th>Interpretasi Bawah Permukaan</th>
+                      <th data-i18n="th_zone">Kode Zona</th>
+                      <th data-i18n="th_res">Resistivitas (&Omega;m)</th>
+                      <th data-i18n="th_chg">Chargeability (msec)</th>
+                      <th data-i18n="th_interp">Interpretasi Bawah Permukaan</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <td><strong>TM01_A1</strong></td>
-                      <td>318 – 1.008</td>
+                      <td data-i18n="r1_res">318 – 1.008</td>
                       <td>10 – 20</td>
-                      <td><span class="tag-normal">Batuan induk kompak</span></td>
+                      <td><span class="tag-normal" data-i18n="interp_host">Batuan induk kompak</span></td>
                     </tr>
                     <tr>
                       <td><strong>TM01_A2</strong></td>
-                      <td>1.008 – 3.193</td>
+                      <td data-i18n="r2_res">1.008 – 3.193</td>
                       <td>10 – 20</td>
-                      <td><span class="tag-normal">Batuan induk kompak</span></td>
+                      <td><span class="tag-normal" data-i18n="interp_host">Batuan induk kompak</span></td>
                     </tr>
                     <tr>
                       <td><strong>TM01_A3</strong></td>
-                      <td>1.008 – 3.193</td>
+                      <td data-i18n="r3_res">1.008 – 3.193</td>
                       <td>20 – 40</td>
-                      <td><span class="tag-normal">Indikasi lemah</span></td>
+                      <td><span class="tag-normal" data-i18n="interp_weak">Indikasi lemah</span></td>
                     </tr>
                     <tr>
                       <td><strong>TM02_A1</strong></td>
                       <td>100 – 318</td>
                       <td>10 – 20</td>
-                      <td><span class="tag-normal">Indikasi lemah</span></td>
+                      <td><span class="tag-normal" data-i18n="interp_weak">Indikasi lemah</span></td>
                     </tr>
                     <tr class="prospect-row">
                       <td><strong>TM03_A1</strong></td>
-                      <td>31,7 – 100</td>
+                      <td data-i18n="r5_res">31,7 – 100</td>
                       <td>40 – 100</td>
-                      <td><span class="tag-prospect">Kandidat zona prospek</span></td>
+                      <td><span class="tag-prospect" data-i18n="interp_prospect">Kandidat zona prospek</span></td>
                     </tr>
                     <tr class="prospect-row">
                       <td><strong>TM03_A2</strong></td>
                       <td>100 – 318</td>
                       <td>20 – 40</td>
-                      <td><span class="tag-prospect">Kandidat zona prospek</span></td>
+                      <td><span class="tag-prospect" data-i18n="interp_prospect">Kandidat zona prospek</span></td>
                     </tr>
                     <tr class="prospect-row">
                       <td><strong>TM04_A1</strong></td>
-                      <td>10 – 31,7</td>
+                      <td data-i18n="r7_res">10 – 31,7</td>
                       <td>40 – 100</td>
-                      <td><span class="tag-prospect">Kandidat zona prospek</span></td>
+                      <td><span class="tag-prospect" data-i18n="interp_prospect">Kandidat zona prospek</span></td>
                     </tr>
                     <tr>
                       <td><strong>TM04_A2</strong></td>
-                      <td>31,7 – 100</td>
+                      <td data-i18n="r8_res">31,7 – 100</td>
                       <td>40 – 100</td>
-                      <td><span class="tag-normal">Indikasi lemah–sedang</span></td>
+                      <td><span class="tag-normal" data-i18n="interp_weakmod">Indikasi lemah–sedang</span></td>
                     </tr>
                   </tbody>
                 </table>
@@ -908,11 +945,11 @@
             </div>
 
             <div id="tab-geologi" class="tab-pane">
-              <h4>Korelasi Spasial &amp; Batasan Interpretasi</h4>
+              <h4 data-i18n="tab3_title">Korelasi Spasial &amp; Batasan Interpretasi</h4>
               <ul>
-                <li><strong>Kontras Fisis Mineralisasi:</strong> Zona kandidat prospek (<code>TM03_A1</code>, <code>TM03_A2</code>, dan <code>TM04_A1</code>) dicirikan oleh kombinasi nilai resistivitas rendah hingga sedang (10–318 &Omega;m) yang berimpit dengan nilai <em>chargeability</em> tinggi (20–100 msec).</li>
-                <li><strong>Pola Sebaran Spasial:</strong> Zona prospek terkonsentrasi pada segmen lintasan <code>TM03</code>–<code>TM04</code> di bagian tengah–timur laut area survei serta berkorelasi secara spasial dengan jalur kelurusan <code>K01</code> dan <code>K02</code> pada Formasi Kluet (<code>Puk</code>).</li>
-                <li><strong>Rekomendasi Teknis:</strong> Hasil interpretasi geofisika bersifat indikatif sehingga memerlukan verifikasi lanjutan melalui pemetaan geologi detail permukaan, pengeboran inti, serta analisis petrografi maupun geokimia.</li>
+                <li data-i18n-html="tab3_li1"><strong>Kontras Fisis Mineralisasi:</strong> Zona kandidat prospek (<code>TM03_A1</code>, <code>TM03_A2</code>, dan <code>TM04_A1</code>) dicirikan oleh kombinasi nilai resistivitas rendah hingga sedang (10–318 &Omega;m) yang berimpit dengan nilai <em>chargeability</em> tinggi (20–100 msec).</li>
+                <li data-i18n-html="tab3_li2"><strong>Pola Sebaran Spasial:</strong> Zona prospek terkonsentrasi pada segmen lintasan <code>TM03</code>–<code>TM04</code> di bagian tengah–timur laut area survei serta berkorelasi secara spasial dengan jalur kelurusan <code>K01</code> dan <code>K02</code> pada Formasi Kluet (<code>Puk</code>).</li>
+                <li data-i18n-html="tab3_li3"><strong>Rekomendasi Teknis:</strong> Hasil interpretasi geofisika bersifat indikatif sehingga memerlukan verifikasi lanjutan melalui pemetaan geologi detail permukaan, pengeboran inti, serta analisis petrografi maupun geokimia.</li>
               </ul>
             </div>
           </div>
@@ -923,97 +960,97 @@
     <!-- Galeri Hasil Penelitian -->
     <section id="galeri">
       <div class="container">
-        <div class="section-label">02 // Visual Hasil Pengolahan Data</div>
-        <h2>Penampang Inversi, Peta Spasial &amp; Poster Ilmiah</h2>
-        <p class="section-intro">
+        <div class="section-label" data-i18n="sec2_label">02 // Visual Hasil Pengolahan Data</div>
+        <h2 data-i18n="sec2_title">Penampang Inversi, Peta Spasial &amp; Poster Ilmiah</h2>
+        <p class="section-intro" data-i18n="sec2_intro">
           Klik gambar untuk memperbesar tampilan resolusi penuh, atau klik tombol detail di bawah masing-masing kartu untuk membaca keterangan parameter teknisnya.
         </p>
 
         <div class="gallery-grid">
           <!-- Item 1 -->
           <article class="fig-card">
-            <div class="fig-thumb" onclick="openLightbox('./penampang-tm04.jpg', 'Penampang 2D Resistivitas & Chargeability Lintasan TM 04', 'Hasil pemodelan inversi 2D dengan efek topografi menggunakan RES2DINV (Iterasi 5). Penampang atas menunjukkan distribusi resistivitas (Abs. error = 27,5%) dan penampang bawah menunjukkan distribusi chargeability (Abs. error = 8,4%), memperlihatkan anomali konduktif dengan chargeability tinggi pada segmen tengah lintasan (zona TM04_A1).')">
+            <div class="fig-thumb" onclick="openLightboxByKey('fig1')">
               <img src="./penampang-tm04.jpg" alt="Penampang 2D Resistivitas dan Chargeability TM 04" loading="lazy" />
-              <span class="fig-zoom-hint">Klik Perbesar</span>
+              <span class="fig-zoom-hint" data-i18n="zoom_hint">Klik Perbesar</span>
             </div>
             <div class="fig-body">
-              <div class="fig-tag">RES2DINV • Inversi 2D ERT &amp; IP</div>
-              <h3 class="fig-title">Penampang 2D Resistivitas &amp; Chargeability TM 04</h3>
-              <p class="fig-summary">
+              <div class="fig-tag" data-i18n="fig1_tag">RES2DINV • Inversi 2D ERT &amp; IP</div>
+              <h3 class="fig-title" data-i18n="fig1_title">Penampang 2D Resistivitas &amp; Chargeability TM 04</h3>
+              <p class="fig-summary" data-i18n-html="fig1_summary">
                 Model inversi 2D dengan topografi pada lintasan TM 04 yang memperlihatkan korelasi zona resistivitas rendah (10–31,7 &Omega;m) dan <em>chargeability</em> tinggi (40–100 msec).
               </p>
-              <div class="fig-extra" id="extra-1">
+              <div class="fig-extra" id="extra-1" data-i18n-html="fig1_extra">
                 <strong>Catatan Teknis:</strong> Pemodelan dijalankan hingga Iterasi 5 (<em>Abs. error</em> resistivitas 27,5% dan IP 8,4%) pada bentangan sepanjang ~220 m dengan elevasi 280–325 mdpl. Anomali utama <code>TM04_A1</code> terdeteksi pada jarak horizontal ~80–130 m di kedalaman sekitar 15–30 m di bawah permukaan.
               </div>
               <div class="fig-actions">
-                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-1', this)">Detail Teknis</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./penampang-tm04.jpg', 'Penampang 2D Resistivitas & Chargeability Lintasan TM 04', 'Hasil pemodelan inversi 2D dengan efek topografi menggunakan RES2DINV (Iterasi 5). Penampang atas menunjukkan distribusi resistivitas (Abs. error = 27,5%) dan penampang bawah menunjukkan distribusi chargeability (Abs. error = 8,4%).')">Perbesar Gambar</button>
+                <button type="button" class="btn btn-sm" id="btn-extra-1" onclick="toggleExtra('extra-1', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" data-i18n="btn_enlarge" onclick="openLightboxByKey('fig1')">Perbesar Gambar</button>
               </div>
             </div>
           </article>
 
           <!-- Item 2 -->
           <article class="fig-card">
-            <div class="fig-thumb" onclick="openLightbox('./peta-geologi.jpg', 'Peta Geologi Daerah Penelitian (Desa Penuntungan, Aceh)', 'Peta geologi regional dan lokal diolah menggunakan QGIS pada sistem koordinat WGS 84 / UTM Zone 47N (EPSG:32647), bersumber dari Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang skala 1:250.000 (Aldiss dkk., 1983) serta DEMNAS BIG.')">
+            <div class="fig-thumb" onclick="openLightboxByKey('fig2')">
               <img src="./peta-geologi.jpg" alt="Peta Geologi Daerah Penelitian" loading="lazy" />
-              <span class="fig-zoom-hint">Klik Perbesar</span>
+              <span class="fig-zoom-hint" data-i18n="zoom_hint">Klik Perbesar</span>
             </div>
             <div class="fig-body">
-              <div class="fig-tag">QGIS • Pemetaan Geologi Regional</div>
-              <h3 class="fig-title">Peta Geologi Daerah Penelitian</h3>
-              <p class="fig-summary">
+              <div class="fig-tag" data-i18n="fig2_tag">QGIS • Pemetaan Geologi Regional</div>
+              <h3 class="fig-title" data-i18n="fig2_title">Peta Geologi Daerah Penelitian</h3>
+              <p class="fig-summary" data-i18n-html="fig2_summary">
                 Peta sebaran formasi batuan sekitar lokasi survei yang menunjukkan keberadaan lintasan geolistrik berada pada satuan <strong>Formasi Kluet (Puk)</strong>.
               </p>
-              <div class="fig-extra" id="extra-2">
+              <div class="fig-extra" id="extra-2" data-i18n-html="fig2_extra">
                 <strong>Catatan Teknis:</strong> Mengintegrasikan batas satuan batuan (<em>Kluet Formation</em>, <em>Sibolga Formation</em>, <em>Barus Formation</em>, <em>Tutut Formation</em>, <em>Toba Tuffs</em>, dan <em>Younger Alluvium</em>) beserta <em>inset</em> posisi 4 lintasan geolistrik dan peta indeks Pulau Sumatra.
               </div>
               <div class="fig-actions">
-                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-2', this)">Detail Teknis</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./peta-geologi.jpg', 'Peta Geologi Daerah Penelitian (Desa Penuntungan, Aceh)', 'Peta geologi regional dan lokal diolah menggunakan QGIS pada sistem koordinat WGS 84 / UTM Zone 47N (EPSG:32647), bersumber dari Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang skala 1:250.000 (Aldiss dkk., 1983) serta DEMNAS BIG.')">Perbesar Gambar</button>
+                <button type="button" class="btn btn-sm" id="btn-extra-2" onclick="toggleExtra('extra-2', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" data-i18n="btn_enlarge" onclick="openLightboxByKey('fig2')">Perbesar Gambar</button>
               </div>
             </div>
           </article>
 
           <!-- Item 3 -->
           <article class="fig-card">
-            <div class="fig-thumb" onclick="openLightbox('./peta-lintasan.jpg', 'Peta Lokasi Penelitian dan Desain Lintasan Geolistrik', 'Layout desain akuisisi 4 lintasan geolistrik (TM01, TM02, TM03, TM04) di Desa Penuntungan, Aceh dengan informasi kontur topografi, jaringan sungai, jalan, titik awal-akhir lintasan, dan peta indeks.')">
+            <div class="fig-thumb" onclick="openLightboxByKey('fig3')">
               <img src="./peta-lintasan.jpg" alt="Layout Peta Penelitian dan Desain Akuisisi" loading="lazy" />
-              <span class="fig-zoom-hint">Klik Perbesar</span>
+              <span class="fig-zoom-hint" data-i18n="zoom_hint">Klik Perbesar</span>
             </div>
             <div class="fig-body">
-              <div class="fig-tag">QGIS • Desain Lintasan &amp; Topografi</div>
-              <h3 class="fig-title">Peta Lokasi &amp; Desain Lintasan Geolistrik</h3>
-              <p class="fig-summary">
+              <div class="fig-tag" data-i18n="fig3_tag">QGIS • Desain Lintasan &amp; Topografi</div>
+              <h3 class="fig-title" data-i18n="fig3_title">Peta Lokasi &amp; Desain Lintasan Geolistrik</h3>
+              <p class="fig-summary" data-i18n-html="fig3_summary">
                 Peta detail orientasi empat lintasan survei (<code>TM01</code>–<code>TM04</code>) berarah barat laut–tenggara pada rentang elevasi kontur 240–340 mdpl.
               </p>
-              <div class="fig-extra" id="extra-3">
+              <div class="fig-extra" id="extra-3" data-i18n-html="fig3_extra">
                 <strong>Catatan Teknis:</strong> Disusun di QGIS menggunakan data koordinat akuisisi BRIN (2008), Peta Rupabumi Indonesia (BIG skala 1:50.000), DEMNAS, dan OpenStreetMap pada proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).
               </div>
               <div class="fig-actions">
-                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-3', this)">Detail Teknis</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./peta-lintasan.jpg', 'Peta Lokasi Penelitian dan Desain Lintasan Geolistrik', 'Layout desain akuisisi 4 lintasan geolistrik (TM01, TM02, TM03, TM04) di Desa Penuntungan, Aceh dengan informasi kontur topografi, jaringan sungai, jalan, titik awal-akhir lintasan, dan peta indeks.')">Perbesar Gambar</button>
+                <button type="button" class="btn btn-sm" id="btn-extra-3" onclick="toggleExtra('extra-3', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" data-i18n="btn_enlarge" onclick="openLightboxByKey('fig3')">Perbesar Gambar</button>
               </div>
             </div>
           </article>
 
           <!-- Item 4 -->
           <article class="fig-card">
-            <div class="fig-thumb" onclick="openLightbox('./poster-tugas-akhir.jpg', 'Poster Ilmiah Seminar Hasil Tugas Akhir — ITERA', 'Ringkasan visual keseluruhan penelitian Tugas Akhir meliputi latar belakang, tujuan, diagram alir pengolahan data, peta geologi, peta desain lintasan, penampang terpadu TM01–TM04, peta korelasi anomali, tabel 8 zona anomali, dan kesimpulan.')">
+            <div class="fig-thumb" onclick="openLightboxByKey('fig4')">
               <img src="./poster-tugas-akhir.jpg" alt="Poster Tugas Akhir Kevin Halomoan Pakpahan" loading="lazy" />
-              <span class="fig-zoom-hint">Klik Perbesar</span>
+              <span class="fig-zoom-hint" data-i18n="zoom_hint">Klik Perbesar</span>
             </div>
             <div class="fig-body">
-              <div class="fig-tag">Seminar Hasil • Poster Ilmiah</div>
-              <h3 class="fig-title">Poster Ilmiah Tugas Akhir (TM01–TM04)</h3>
-              <p class="fig-summary">
+              <div class="fig-tag" data-i18n="fig4_tag">Seminar Hasil • Poster Ilmiah</div>
+              <h3 class="fig-title" data-i18n="fig4_title">Poster Ilmiah Tugas Akhir (TM01–TM04)</h3>
+              <p class="fig-summary" data-i18n-html="fig4_summary">
                 Poster sintesis hasil penelitian yang memuat seluruh penampang inversi terpadu lintasan <code>TM01</code> sampai <code>TM04</code> serta peta korelasi jalur prospek <code>K01</code>–<code>K02</code>.
               </p>
-              <div class="fig-extra" id="extra-4">
+              <div class="fig-extra" id="extra-4" data-i18n-html="fig4_extra">
                 <strong>Catatan Teknis:</strong> Merangkum perbandingan visual seluruh lintasan (<code>TM01</code> hingga <code>TM04</code>), peta korelasi anomali hasil interpretasi geolistrik, serta tabel kuantitatif 8 zona anomali yang dipresentasikan pada Seminar Hasil Program Studi Teknik Geofisika ITERA.
               </div>
               <div class="fig-actions">
-                <button type="button" class="btn btn-sm" onclick="toggleExtra('extra-4', this)">Detail Teknis</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="openLightbox('./poster-tugas-akhir.jpg', 'Poster Ilmiah Seminar Hasil Tugas Akhir — ITERA', 'Ringkasan visual keseluruhan penelitian Tugas Akhir meliputi latar belakang, tujuan, diagram alir pengolahan data, peta geologi, peta desain lintasan, penampang terpadu TM01–TM04, peta korelasi anomali, tabel 8 zona anomali, dan kesimpulan.')">Perbesar Gambar</button>
+                <button type="button" class="btn btn-sm" id="btn-extra-4" onclick="toggleExtra('extra-4', this)">Detail Teknis</button>
+                <button type="button" class="btn btn-primary btn-sm" data-i18n="btn_enlarge" onclick="openLightboxByKey('fig4')">Perbesar Gambar</button>
               </div>
             </div>
           </article>
@@ -1025,38 +1062,38 @@
     <section id="pengalaman">
       <div class="container two-col">
         <div>
-          <div class="section-label">03 // Pendidikan &amp; Pengalaman</div>
-          <h2>Rekam Jejak Akademik</h2>
+          <div class="section-label" data-i18n="sec3_label">03 // Pendidikan &amp; Pengalaman</div>
+          <h2 data-i18n="sec3_title">Rekam Jejak Akademik</h2>
           <div class="card">
             <div class="exp-item">
               <div class="exp-head">
-                <span class="exp-title">S1 Teknik Geofisika</span>
-                <span class="exp-period">Lulus 2026</span>
+                <span class="exp-title" data-i18n="exp1_title">S1 Teknik Geofisika</span>
+                <span class="exp-period" data-i18n="exp1_period">Lulus 2026</span>
               </div>
               <div class="exp-org">Institut Teknologi Sumatera (ITERA)</div>
-              <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
+              <p style="margin:0; font-size:13.5px; color:var(--text-muted);" data-i18n="exp1_desc">
                 Menyelesaikan studi sarjana dengan penelitian Tugas Akhir berfokus pada integrasi metode geolistrik 2D (ERT) dan polarisasi terimbas (IP) untuk eksplorasi mineralisasi bijih besi.
               </p>
             </div>
 
             <div class="exp-item">
               <div class="exp-head">
-                <span class="exp-title">Kerja Praktik (KP) — Pengolahan Data VES 1D</span>
-                <span class="exp-period">Program Sarjana</span>
+                <span class="exp-title" data-i18n="exp2_title">Kerja Praktik (KP) — Pengolahan Data VES 1D</span>
+                <span class="exp-period" data-i18n="exp2_period">Program Sarjana</span>
               </div>
-              <div class="exp-org">Pemodelan Geolistrik 1D (IPI2WIN)</div>
-              <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
+              <div class="exp-org" data-i18n="exp2_org">Pemodelan Geolistrik 1D (IPI2WIN)</div>
+              <p style="margin:0; font-size:13.5px; color:var(--text-muted);" data-i18n-html="exp2_desc">
                 Melakukan pengolahan data lapangan <em>Vertical Electrical Sounding</em> (VES) 1D dan pencocokan kurva berlapis menggunakan perangkat lunak <strong>IPI2WIN</strong> untuk mengestimasi kedalaman dan ketebalan lapisan bawah permukaan.
               </p>
             </div>
 
             <div class="exp-item">
               <div class="exp-head">
-                <span class="exp-title">Badan Pengurus Harian (BPH)</span>
+                <span class="exp-title" data-i18n="exp3_title">Badan Pengurus Harian (BPH)</span>
                 <span class="exp-period">2025 / 2026</span>
               </div>
               <div class="exp-org">HMTG "Mayapada" ITERA</div>
-              <p style="margin:0; font-size:13.5px; color:var(--text-muted);">
+              <p style="margin:0; font-size:13.5px; color:var(--text-muted);" data-i18n="exp3_desc">
                 Berperan aktif dalam kepengurusan harian himpunan mahasiswa Teknik Geofisika, mendukung koordinasi kegiatan akademik, keorganisasian, dan dokumentasi program kerja.
               </p>
             </div>
@@ -1064,28 +1101,28 @@
         </div>
 
         <div>
-          <div class="section-label">04 // Perangkat Lunak Teknis</div>
-          <h2>Keahlian Pengolahan &amp; Pemetaan</h2>
+          <div class="section-label" data-i18n="sec4_label">04 // Perangkat Lunak Teknis</div>
+          <h2 data-i18n="sec4_title">Keahlian Pengolahan &amp; Pemetaan</h2>
           <div class="card skill-list">
             <div class="skill-row">
               <div class="skill-name">RES2DINV</div>
-              <div class="skill-desc">Inversi 2D data <em>Electrical Resistivity Tomography</em> (ERT) dan <em>Induced Polarization</em> (IP) dengan koreksi topografi.</div>
+              <div class="skill-desc" data-i18n-html="sk1_desc">Inversi 2D data <em>Electrical Resistivity Tomography</em> (ERT) dan <em>Induced Polarization</em> (IP) dengan koreksi topografi.</div>
             </div>
             <div class="skill-row">
               <div class="skill-name">IPI2WIN</div>
-              <div class="skill-desc">Inversi dan pemodelan kurva <em>Vertical Electrical Sounding</em> (VES) 1D untuk identifikasi perlapisan bawah permukaan.</div>
+              <div class="skill-desc" data-i18n-html="sk2_desc">Inversi dan pemodelan kurva <em>Vertical Electrical Sounding</em> (VES) 1D untuk identifikasi perlapisan bawah permukaan.</div>
             </div>
             <div class="skill-row">
               <div class="skill-name">QGIS</div>
-              <div class="skill-desc">Digitasi peta geologi, analisis DEM, korelasi spasial anomali, dan pembuatan <em>layout</em> peta standar kartografi (UTM).</div>
+              <div class="skill-desc" data-i18n-html="sk3_desc">Digitasi peta geologi, analisis DEM, korelasi spasial anomali, dan pembuatan <em>layout</em> peta standar kartografi (UTM).</div>
             </div>
             <div class="skill-row">
               <div class="skill-name">Surfer</div>
-              <div class="skill-desc">Pembuatan peta kontur, <em>gridding</em> data spasial, dan visualisasi penampang distribusi parameter geofisika.</div>
+              <div class="skill-desc" data-i18n-html="sk4_desc">Pembuatan peta kontur, <em>gridding</em> data spasial, dan visualisasi penampang distribusi parameter geofisika.</div>
             </div>
             <div class="skill-row">
               <div class="skill-name">Microsoft Excel</div>
-              <div class="skill-desc">Tabulasi data pengukuran lapangan, perhitungan faktor geometri, pembersihan data (<em>QC</em>), dan persiapan format input inversi.</div>
+              <div class="skill-desc" data-i18n-html="sk5_desc">Tabulasi data pengukuran lapangan, perhitungan faktor geometri, pembersihan data (<em>QC</em>), dan persiapan format input inversi.</div>
             </div>
           </div>
         </div>
@@ -1096,13 +1133,13 @@
   <!-- Footer / Kontak -->
   <footer id="kontak">
     <div class="container footer-box">
-      <div>
+      <div data-i18n-html="footer_info">
         <strong style="color:#ffffff;">Kevin Halomoan Pakpahan</strong> — S1 Teknik Geofisika (ITERA)<br />
         Email: <a href="mailto:kevinhalomoanpakpahan@gmail.com">kevinhalomoanpakpahan@gmail.com</a> • Lampung Selatan, Lampung
       </div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="openCvModal()">Unduh / Cetak CV (PDF)</button>
-        <a href="mailto:kevinhalomoanpakpahan@gmail.com" class="btn btn-sm">Kirim Email</a>
+        <button type="button" class="btn btn-primary btn-sm" data-i18n="btn_download_cv" onclick="openCvModal()">Unduh / Cetak CV (PDF)</button>
+        <a href="mailto:kevinhalomoanpakpahan@gmail.com" class="btn btn-sm" data-i18n="btn_send_email">Kirim Email</a>
       </div>
     </div>
   </footer>
@@ -1112,7 +1149,7 @@
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title" id="lightboxTitle">Judul Gambar</div>
-        <button type="button" class="modal-close" onclick="closeModal('lightboxModal')">Tutup &times;</button>
+        <button type="button" class="modal-close" data-i18n-html="btn_close" onclick="closeModal('lightboxModal')">Tutup &times;</button>
       </div>
       <div class="lightbox-img-wrap">
         <img id="lightboxImg" src="" alt="Pratinjau Gambar Penelitian" />
@@ -1125,40 +1162,40 @@
   <div class="modal-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" onclick="closeBackdrop(event, 'cvModal')">
     <div class="modal-dialog">
       <div class="modal-header no-print">
-        <div class="modal-title" id="cvModalTitle">Ringkasan CV (Siap Simpan ke PDF / Cetak)</div>
+        <div class="modal-title" id="cvModalTitle" data-i18n="cv_modal_title">Ringkasan CV (Siap Simpan ke PDF / Cetak)</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="downloadOrPrintCv()">Simpan / Cetak PDF</button>
-          <button type="button" class="modal-close" onclick="closeModal('cvModal')">Tutup &times;</button>
+          <button type="button" class="btn btn-primary btn-sm" data-i18n="cv_btn_save" onclick="downloadOrPrintCv()">Simpan / Cetak PDF</button>
+          <button type="button" class="modal-close" data-i18n-html="btn_close" onclick="closeModal('cvModal')">Tutup &times;</button>
         </div>
       </div>
 
       <div class="cv-sheet">
         <h3>KEVIN HALOMOAN PAKPAHAN</h3>
-        <div class="cv-sub">
+        <div class="cv-sub" data-i18n-html="cv_sub">
           Sarjana (S1) Teknik Geofisika • Lampung Selatan, Provinsi Lampung<br />
           Email: kevinhalomoanpakpahan@gmail.com
         </div>
 
-        <h4>Ringkasan Profesional</h4>
-        <p>
+        <h4 data-i18n="cv_h_summary">Ringkasan Profesional</h4>
+        <p data-i18n-html="cv_summary">
           Lulusan Sarjana Teknik Geofisika Institut Teknologi Sumatera (ITERA) dengan kompetensi teknis pada akuisisi dan pengolahan data geolistrik (2D ERT, <em>Induced Polarization</em>, dan 1D VES) serta pemetaan geologi-spasial menggunakan RES2DINV, IPI2WIN, QGIS, Surfer, dan Microsoft Excel.
         </p>
 
-        <h4>Pendidikan</h4>
-        <p>
+        <h4 data-i18n="cv_h_edu">Pendidikan</h4>
+        <p data-i18n-html="cv_edu">
           <strong>Institut Teknologi Sumatera (ITERA)</strong> — S1 Teknik Geofisika (Fakultas Teknologi Industri)<br />
           <em>Tugas Akhir:</em> Penerapan Electrical Resistivity Tomography dan Induced Polarization untuk Identifikasi Zona Prospek Mineralisasi Bijih Besi di Desa Penuntungan, Aceh.
         </p>
 
-        <h4>Pengalaman Penelitian &amp; Akademik</h4>
+        <h4 data-i18n="cv_h_exp">Pengalaman Penelitian &amp; Akademik</h4>
         <ul>
-          <li><strong>Penelitian Tugas Akhir (ERT &amp; IP — Desa Penuntungan, Aceh):</strong> Melakukan pra-pengolahan data sekunder BRIN (4 lintasan konfigurasi Wenner-Alpha), inversi 2D dengan efek topografi di RES2DINV, serta korelasi spasial dengan Peta Geologi Formasi Kluet (UTM Zone 47N) di QGIS; mengidentifikasi 8 zona anomali dengan 3 kandidat zona prospek (TM03_A1, TM03_A2, TM04_A1).</li>
-          <li><strong>Kerja Praktik (Pengolahan Data Geolistrik 1D):</strong> Mengolah dan memodelkan kurva <em>Vertical Electrical Sounding</em> (VES) menggunakan perangkat lunak IPI2WIN untuk interpretasi struktur perlapisan bawah permukaan.</li>
-          <li><strong>Badan Pengurus Harian (BPH) HMTG "Mayapada" ITERA (2025/2026):</strong> Mengoordinasikan pelaksanaan program kerja serta kegiatan akademik dan keorganisasian himpunan.</li>
+          <li data-i18n-html="cv_exp1"><strong>Penelitian Tugas Akhir (ERT &amp; IP — Desa Penuntungan, Aceh):</strong> Melakukan pra-pengolahan data sekunder BRIN (4 lintasan konfigurasi Wenner-Alpha), inversi 2D dengan efek topografi di RES2DINV, serta korelasi spasial dengan Peta Geologi Formasi Kluet (UTM Zone 47N) di QGIS; mengidentifikasi 8 zona anomali dengan 3 kandidat zona prospek (TM03_A1, TM03_A2, TM04_A1).</li>
+          <li data-i18n-html="cv_exp2"><strong>Kerja Praktik (Pengolahan Data Geolistrik 1D):</strong> Mengolah dan memodelkan kurva <em>Vertical Electrical Sounding</em> (VES) menggunakan perangkat lunak IPI2WIN untuk interpretasi struktur perlapisan bawah permukaan.</li>
+          <li data-i18n-html="cv_exp3"><strong>Badan Pengurus Harian (BPH) HMTG "Mayapada" ITERA (2025/2026):</strong> Mengoordinasikan pelaksanaan program kerja serta kegiatan akademik dan keorganisasian himpunan.</li>
         </ul>
 
-        <h4>Keahlian Perangkat Lunak</h4>
-        <p>
+        <h4 data-i18n="cv_h_skills">Keahlian Perangkat Lunak</h4>
+        <p data-i18n-html="cv_skills">
           <strong>Geofisika &amp; Pemetaan:</strong> RES2DINV, IPI2WIN, QGIS, Surfer, Microsoft Excel.
         </p>
       </div>
@@ -1166,27 +1203,370 @@
   </div>
 
   <script>
+    var currentLang = "id";
+
+    var TRANSLATIONS = {
+      id: {
+        page_title: "Kevin Halomoan Pakpahan — Portofolio Teknik Geofisika",
+        nav_thesis: "Tugas Akhir",
+        nav_gallery: "Visual Hasil",
+        nav_exp: "Pengalaman & Keahlian",
+        nav_contact: "Kontak",
+        nav_cv: "Unduh CV",
+        hero_badge: "Sarjana (S1) Teknik Geofisika • ITERA",
+        hero_subtitle: "Eksplorasi Geofisika (ERT, IP, VES) & Pemetaan Spasial (QGIS, Surfer)",
+        hero_desc: 'Lulusan S1 Teknik Geofisika Institut Teknologi Sumatera (ITERA) dengan fokus pada pengolahan data geolistrik (<em>Electrical Resistivity Tomography</em>, <em>Induced Polarization</em>, dan <em>Vertical Electrical Sounding</em>) serta pemetaan geologi-spasial untuk karakterisasi bawah permukaan dan eksplorasi mineral.',
+        hero_loc: "Lokasi: Lampung Selatan, Lampung",
+        btn_download_cv: "Unduh / Cetak CV (PDF)",
+        btn_view_results: "Lihat Hasil Penelitian",
+        btn_copy_email: "Salin Email",
+        btn_email_copied: "Email Tersalin!",
+        sec1_label: "01 // Penelitian Utama (Tugas Akhir)",
+        sec1_title: "Identifikasi Zona Prospek Mineralisasi Bijih Besi (ERT & IP)",
+        sec1_intro: '<strong>Judul Skripsi:</strong> Penerapan <em>Electrical Resistivity Tomography</em> dan <em>Induced Polarization</em> untuk Identifikasi Zona Prospek Mineralisasi Bijih Besi di Desa Penuntungan, Kecamatan Penanggalan, Kota Subulussalam, Provinsi Aceh.',
+        sec1_body: 'Penelitian ini menganalisis data sekunder geolistrik dan polarisasi terimbas tahun 2008 dari Badan Riset dan Inovasi Nasional (BRIN) pada 4 lintasan konfigurasi <strong>Wenner-Alpha</strong> (<code>TM01</code>–<code>TM04</code>) yang berada pada satuan geologi <strong>Formasi Kluet (Puk)</strong>. Pemodelan inversi 2D dengan efek topografi dilakukan menggunakan <strong>RES2DINV</strong> untuk memetakan variasi resistivitas (&Omega;m) dan <em>chargeability</em> (msec).',
+        m1_val: "4 Lintasan",
+        m1_lbl: "TM01 – TM04 (Wenner-Alpha)",
+        m2_val: "8 Zona",
+        m2_lbl: "Anomali Teridentifikasi",
+        m3_val: "3 Kandidat",
+        m3_lbl: "Zona Prospek (TM03 & TM04)",
+        m4_lbl: "Formasi Kluet (Puk), Aceh",
+        toggle_detail_open: "Buka Penjelasan Detail & Tabel 8 Zona Anomali",
+        toggle_detail_close: "Sembunyikan Penjelasan Detail",
+        tab1_btn: "1. Alur Metodologi",
+        tab2_btn: "2. Tabel 8 Zona Anomali",
+        tab3_btn: "3. Korelasi Geologi & Kesimpulan",
+        tab1_title: "Tahapan Pengolahan & Pemodelan Data",
+        tab1_li1: '<strong>Inventarisasi &amp; Pra-pengolahan:</strong> Validasi koordinat titik awal–akhir lintasan (<code>TM01</code> hingga <code>TM04</code>), nilai spasi elektroda konfigurasi Wenner-Alpha, serta penataan format input data resistivitas semu dan <em>chargeability</em> di Microsoft Excel.',
+        tab1_li2: '<strong>Inversi 2D dengan Topografi (RES2DINV):</strong> Pemodelan inversi simultan penampang resistivitas dan <em>chargeability</em> hingga Iterasi ke-5 dengan menyertakan data elevasi lintasan untuk meminimalkan distorsi topografi.',
+        tab1_li3: '<strong>Integrasi Geologi &amp; Spasial (QGIS):</strong> Digitasi dan tumpang susun (<em>overlay</em>) posisi anomali bawah permukaan terhadap Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang (skala 1:250.000) serta DEMNAS pada sistem proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).',
+        tab2_title: "Rekapitulasi Parameter Fisis & Interpretasi 8 Zona Anomali",
+        th_zone: "Kode Zona",
+        th_res: "Resistivitas (Ωm)",
+        th_chg: "Chargeability (msec)",
+        th_interp: "Interpretasi Bawah Permukaan",
+        r1_res: "318 – 1.008",
+        r2_res: "1.008 – 3.193",
+        r3_res: "1.008 – 3.193",
+        r5_res: "31,7 – 100",
+        r7_res: "10 – 31,7",
+        r8_res: "31,7 – 100",
+        interp_host: "Batuan induk kompak",
+        interp_weak: "Indikasi lemah",
+        interp_weakmod: "Indikasi lemah–sedang",
+        interp_prospect: "Kandidat zona prospek",
+        tab3_title: "Korelasi Spasial & Batasan Interpretasi",
+        tab3_li1: '<strong>Kontras Fisis Mineralisasi:</strong> Zona kandidat prospek (<code>TM03_A1</code>, <code>TM03_A2</code>, dan <code>TM04_A1</code>) dicirikan oleh kombinasi nilai resistivitas rendah hingga sedang (10–318 &Omega;m) yang berimpit dengan nilai <em>chargeability</em> tinggi (20–100 msec).',
+        tab3_li2: '<strong>Pola Sebaran Spasial:</strong> Zona prospek terkonsentrasi pada segmen lintasan <code>TM03</code>–<code>TM04</code> di bagian tengah–timur laut area survei serta berkorelasi secara spasial dengan jalur kelurusan <code>K01</code> dan <code>K02</code> pada Formasi Kluet (<code>Puk</code>).',
+        tab3_li3: '<strong>Rekomendasi Teknis:</strong> Hasil interpretasi geofisika bersifat indikatif sehingga memerlukan verifikasi lanjutan melalui pemetaan geologi detail permukaan, pengeboran inti, serta analisis petrografi maupun geokimia.',
+        sec2_label: "02 // Visual Hasil Pengolahan Data",
+        sec2_title: "Penampang Inversi, Peta Spasial & Poster Ilmiah",
+        sec2_intro: "Klik gambar untuk memperbesar tampilan resolusi penuh, atau klik tombol detail di bawah masing-masing kartu untuk membaca keterangan parameter teknisnya.",
+        zoom_hint: "Klik Perbesar",
+        btn_detail_open: "Detail Teknis",
+        btn_detail_close: "Tutup Detail",
+        btn_enlarge: "Perbesar Gambar",
+        fig1_tag: "RES2DINV • Inversi 2D ERT & IP",
+        fig1_title: "Penampang 2D Resistivitas & Chargeability TM 04",
+        fig1_summary: 'Model inversi 2D dengan topografi pada lintasan TM 04 yang memperlihatkan korelasi zona resistivitas rendah (10–31,7 &Omega;m) dan <em>chargeability</em> tinggi (40–100 msec).',
+        fig1_extra: '<strong>Catatan Teknis:</strong> Pemodelan dijalankan hingga Iterasi 5 (<em>Abs. error</em> resistivitas 27,5% dan IP 8,4%) pada bentangan sepanjang ~220 m dengan elevasi 280–325 mdpl. Anomali utama <code>TM04_A1</code> terdeteksi pada jarak horizontal ~80–130 m di kedalaman sekitar 15–30 m di bawah permukaan.',
+        fig2_tag: "QGIS • Pemetaan Geologi Regional",
+        fig2_title: "Peta Geologi Daerah Penelitian",
+        fig2_summary: 'Peta sebaran formasi batuan sekitar lokasi survei yang menunjukkan keberadaan lintasan geolistrik berada pada satuan <strong>Formasi Kluet (Puk)</strong>.',
+        fig2_extra: '<strong>Catatan Teknis:</strong> Mengintegrasikan batas satuan batuan (<em>Kluet Formation</em>, <em>Sibolga Formation</em>, <em>Barus Formation</em>, <em>Tutut Formation</em>, <em>Toba Tuffs</em>, dan <em>Younger Alluvium</em>) beserta <em>inset</em> posisi 4 lintasan geolistrik dan peta indeks Pulau Sumatra.',
+        fig3_tag: "QGIS • Desain Lintasan & Topografi",
+        fig3_title: "Peta Lokasi & Desain Lintasan Geolistrik",
+        fig3_summary: 'Peta detail orientasi empat lintasan survei (<code>TM01</code>–<code>TM04</code>) berarah barat laut–tenggara pada rentang elevasi kontur 240–340 mdpl.',
+        fig3_extra: '<strong>Catatan Teknis:</strong> Disusun di QGIS menggunakan data koordinat akuisisi BRIN (2008), Peta Rupabumi Indonesia (BIG skala 1:50.000), DEMNAS, dan OpenStreetMap pada proyeksi WGS 84 / UTM Zone 47N (EPSG:32647).',
+        fig4_tag: "Seminar Hasil • Poster Ilmiah",
+        fig4_title: "Poster Ilmiah Tugas Akhir (TM01–TM04)",
+        fig4_summary: 'Poster sintesis hasil penelitian yang memuat seluruh penampang inversi terpadu lintasan <code>TM01</code> sampai <code>TM04</code> serta peta korelasi jalur prospek <code>K01</code>–<code>K02</code>.',
+        fig4_extra: '<strong>Catatan Teknis:</strong> Merangkum perbandingan visual seluruh lintasan (<code>TM01</code> hingga <code>TM04</code>), peta korelasi anomali hasil interpretasi geolistrik, serta tabel kuantitatif 8 zona anomali yang dipresentasikan pada Seminar Hasil Program Studi Teknik Geofisika ITERA.',
+        sec3_label: "03 // Pendidikan & Pengalaman",
+        sec3_title: "Rekam Jejak Akademik",
+        exp1_title: "S1 Teknik Geofisika",
+        exp1_period: "Lulus 2026",
+        exp1_desc: "Menyelesaikan studi sarjana dengan penelitian Tugas Akhir berfokus pada integrasi metode geolistrik 2D (ERT) dan polarisasi terimbas (IP) untuk eksplorasi mineralisasi bijih besi.",
+        exp2_title: "Kerja Praktik (KP) — Pengolahan Data VES 1D",
+        exp2_period: "Program Sarjana",
+        exp2_org: "Pemodelan Geolistrik 1D (IPI2WIN)",
+        exp2_desc: 'Melakukan pengolahan data lapangan <em>Vertical Electrical Sounding</em> (VES) 1D dan pencocokan kurva berlapis menggunakan perangkat lunak <strong>IPI2WIN</strong> untuk mengestimasi kedalaman dan ketebalan lapisan bawah permukaan.',
+        exp3_title: "Badan Pengurus Harian (BPH)",
+        exp3_desc: "Berperan aktif dalam kepengurusan harian himpunan mahasiswa Teknik Geofisika, mendukung koordinasi kegiatan akademik, keorganisasian, dan dokumentasi program kerja.",
+        sec4_label: "04 // Perangkat Lunak Teknis",
+        sec4_title: "Keahlian Pengolahan & Pemetaan",
+        sk1_desc: 'Inversi 2D data <em>Electrical Resistivity Tomography</em> (ERT) dan <em>Induced Polarization</em> (IP) dengan koreksi topografi.',
+        sk2_desc: 'Inversi dan pemodelan kurva <em>Vertical Electrical Sounding</em> (VES) 1D untuk identifikasi perlapisan bawah permukaan.',
+        sk3_desc: 'Digitasi peta geologi, analisis DEM, korelasi spasial anomali, dan pembuatan <em>layout</em> peta standar kartografi (UTM).',
+        sk4_desc: 'Pembuatan peta kontur, <em>gridding</em> data spasial, dan visualisasi penampang distribusi parameter geofisika.',
+        sk5_desc: 'Tabulasi data pengukuran lapangan, perhitungan faktor geometri, pembersihan data (<em>QC</em>), dan persiapan format input inversi.',
+        footer_info: '<strong style="color:#ffffff;">Kevin Halomoan Pakpahan</strong> — S1 Teknik Geofisika (ITERA)<br />Email: <a href="mailto:kevinhalomoanpakpahan@gmail.com">kevinhalomoanpakpahan@gmail.com</a> • Lampung Selatan, Lampung',
+        btn_send_email: "Kirim Email",
+        btn_close: "Tutup &times;",
+        cv_modal_title: "Ringkasan CV (Siap Simpan ke PDF / Cetak)",
+        cv_btn_save: "Simpan / Cetak PDF",
+        cv_sub: "Sarjana (S1) Teknik Geofisika • Lampung Selatan, Provinsi Lampung<br />Email: kevinhalomoanpakpahan@gmail.com",
+        cv_h_summary: "Ringkasan Profesional",
+        cv_summary: 'Lulusan Sarjana Teknik Geofisika Institut Teknologi Sumatera (ITERA) dengan kompetensi teknis pada akuisisi dan pengolahan data geolistrik (2D ERT, <em>Induced Polarization</em>, dan 1D VES) serta pemetaan geologi-spasial menggunakan RES2DINV, IPI2WIN, QGIS, Surfer, dan Microsoft Excel.',
+        cv_h_edu: "Pendidikan",
+        cv_edu: '<strong>Institut Teknologi Sumatera (ITERA)</strong> — S1 Teknik Geofisika (Fakultas Teknologi Industri)<br /><em>Tugas Akhir:</em> Penerapan Electrical Resistivity Tomography dan Induced Polarization untuk Identifikasi Zona Prospek Mineralisasi Bijih Besi di Desa Penuntungan, Aceh.',
+        cv_h_exp: "Pengalaman Penelitian & Akademik",
+        cv_exp1: '<strong>Penelitian Tugas Akhir (ERT &amp; IP — Desa Penuntungan, Aceh):</strong> Melakukan pra-pengolahan data sekunder BRIN (4 lintasan konfigurasi Wenner-Alpha), inversi 2D dengan efek topografi di RES2DINV, serta korelasi spasial dengan Peta Geologi Formasi Kluet (UTM Zone 47N) di QGIS; mengidentifikasi 8 zona anomali dengan 3 kandidat zona prospek (TM03_A1, TM03_A2, TM04_A1).',
+        cv_exp2: '<strong>Kerja Praktik (Pengolahan Data Geolistrik 1D):</strong> Mengolah dan memodelkan kurva <em>Vertical Electrical Sounding</em> (VES) menggunakan perangkat lunak IPI2WIN untuk interpretasi struktur perlapisan bawah permukaan.',
+        cv_exp3: '<strong>Badan Pengurus Harian (BPH) HMTG "Mayapada" ITERA (2025/2026):</strong> Mengoordinasikan pelaksanaan program kerja serta kegiatan akademik dan keorganisasian himpunan.',
+        cv_h_skills: "Keahlian Perangkat Lunak",
+        cv_skills: "<strong>Geofisika &amp; Pemetaan:</strong> RES2DINV, IPI2WIN, QGIS, Surfer, Microsoft Excel."
+      },
+      en: {
+        page_title: "Kevin Halomoan Pakpahan — Geophysical Engineering Portfolio",
+        nav_thesis: "Undergraduate Thesis",
+        nav_gallery: "Research Outputs",
+        nav_exp: "Experience & Skills",
+        nav_contact: "Contact",
+        nav_cv: "Download CV",
+        hero_badge: "Bachelor of Science (B.Sc.) in Geophysical Engineering • ITERA",
+        hero_subtitle: "Geophysical Exploration (ERT, IP, VES) & Spatial Mapping (QGIS, Surfer)",
+        hero_desc: 'Geophysical Engineering graduate from Institut Teknologi Sumatera (ITERA) specializing in geoelectrical data processing (<em>Electrical Resistivity Tomography</em>, <em>Induced Polarization</em>, and <em>Vertical Electrical Sounding</em>) as well as geological-spatial mapping for subsurface characterization and mineral exploration.',
+        hero_loc: "Location: South Lampung, Lampung, Indonesia",
+        btn_download_cv: "Download / Print CV (PDF)",
+        btn_view_results: "View Research Outputs",
+        btn_copy_email: "Copy Email",
+        btn_email_copied: "Email Copied!",
+        sec1_label: "01 // Primary Research (Undergraduate Thesis)",
+        sec1_title: "Identification of Iron Ore Mineralization Prospect Zones (ERT & IP)",
+        sec1_intro: '<strong>Thesis Title:</strong> Application of <em>Electrical Resistivity Tomography</em> and <em>Induced Polarization</em> for Identifying Iron Ore Mineralization Prospect Zones in Penuntungan Village, Penanggalan District, Subulussalam City, Aceh Province.',
+        sec1_body: 'This study analyzes 2008 secondary geoelectrical and induced polarization survey data from the National Research and Innovation Agency (BRIN) across 4 <strong>Wenner-Alpha</strong> profile lines (<code>TM01</code>–<code>TM04</code>) situated within the <strong>Kluet Formation (Puk)</strong>. Topography-incorporated 2D inversion modeling was performed in <strong>RES2DINV</strong> to map subsurface variations in resistivity (&Omega;&middot;m) and chargeability (msec).',
+        m1_val: "4 Lines",
+        m1_lbl: "TM01 – TM04 (Wenner-Alpha)",
+        m2_val: "8 Zones",
+        m2_lbl: "Identified Anomalies",
+        m3_val: "3 Candidates",
+        m3_lbl: "Prospect Zones (TM03 & TM04)",
+        m4_lbl: "Kluet Formation (Puk), Aceh",
+        toggle_detail_open: "Show Detailed Methodology & 8-Anomaly Table",
+        toggle_detail_close: "Hide Detailed Explanation",
+        tab1_btn: "1. Methodology Workflow",
+        tab2_btn: "2. 8-Anomaly Summary Table",
+        tab3_btn: "3. Geological Correlation & Conclusions",
+        tab1_title: "Data Processing & Inversion Modeling Workflow",
+        tab1_li1: '<strong>Data Inventory &amp; Pre-processing:</strong> Validated start-and-end line coordinates (<code>TM01</code> through <code>TM04</code>), Wenner-Alpha electrode spacings, and structured apparent resistivity and chargeability input files in Microsoft Excel.',
+        tab1_li2: '<strong>2D Inversion with Topography (RES2DINV):</strong> Executed simultaneous 2D inversion of resistivity and chargeability sections up to the 5th iteration, incorporating profile elevation data to minimize topographic distortion.',
+        tab1_li3: '<strong>Geological &amp; Spatial Integration (QGIS):</strong> Digitized and overlaid subsurface anomaly positions onto the Geological Map of the Sidikalang and (Part of) Sinabang Quadrangle (1:250,000 scale) and DEMNAS under the WGS 84 / UTM Zone 47N (EPSG:32647) coordinate reference system.',
+        tab2_title: "Physical Parameters & Subsurface Interpretation of the 8 Anomaly Zones",
+        th_zone: "Zone ID",
+        th_res: "Resistivity (Ω·m)",
+        th_chg: "Chargeability (msec)",
+        th_interp: "Subsurface Interpretation",
+        r1_res: "318 – 1,008",
+        r2_res: "1,008 – 3,193",
+        r3_res: "1,008 – 3,193",
+        r5_res: "31.7 – 100",
+        r7_res: "10 – 31.7",
+        r8_res: "31.7 – 100",
+        interp_host: "Compact host rock",
+        interp_weak: "Weak indication",
+        interp_weakmod: "Weak-to-moderate indication",
+        interp_prospect: "Candidate prospect zone",
+        tab3_title: "Spatial Correlation & Interpretation Scope",
+        tab3_li1: '<strong>Mineralization Physical Contrast:</strong> Candidate prospect zones (<code>TM03_A1</code>, <code>TM03_A2</code>, and <code>TM04_A1</code>) are characterized by low-to-moderate resistivity values (10–318 &Omega;&middot;m) coinciding with elevated chargeability responses (20–100 msec).',
+        tab3_li2: '<strong>Spatial Distribution Pattern:</strong> Prospect zones are concentrated along segments of lines <code>TM03</code>–<code>TM04</code> in the central-to-northeastern survey sector and correlate spatially with structural lineaments <code>K01</code> and <code>K02</code> within the Kluet Formation (<code>Puk</code>).',
+        tab3_li3: '<strong>Technical Recommendation:</strong> Geophysical interpretation results are indicative and require follow-up verification through detailed surface geological mapping, core drilling, and petrographic or geochemical analyses.',
+        sec2_label: "02 // Data Processing Visuals",
+        sec2_title: "2D Inversion Sections, Spatial Maps & Scientific Poster",
+        sec2_intro: "Click any figure to view it at full resolution, or click the Technical Notes button below each card to inspect its acquisition and modeling parameters.",
+        zoom_hint: "Click to Enlarge",
+        btn_detail_open: "Technical Notes",
+        btn_detail_close: "Hide Notes",
+        btn_enlarge: "Enlarge Image",
+        fig1_tag: "RES2DINV • 2D ERT & IP Inversion",
+        fig1_title: "2D Resistivity & Chargeability Cross-Section (Line TM 04)",
+        fig1_summary: 'Topography-incorporated 2D inversion model along Line TM 04 highlighting the correlation between a low-resistivity zone (10–31.7 &Omega;&middot;m) and high chargeability (40–100 msec).',
+        fig1_extra: '<strong>Technical Notes:</strong> Inversion converged at Iteration 5 (resistivity Abs. error = 27.5%; IP Abs. error = 8.4%) along a ~220 m profile spanning 280–325 m elevation. Primary anomaly <code>TM04_A1</code> is delineated at horizontal distances of ~80–130 m and depths of ~15–30 m below surface.',
+        fig2_tag: "QGIS • Regional Geological Mapping",
+        fig2_title: "Geological Map of the Study Area",
+        fig2_summary: 'Lithological distribution map of the survey area confirming that all four geoelectrical survey lines lie within the <strong>Kluet Formation (Puk)</strong>.',
+        fig2_extra: '<strong>Technical Notes:</strong> Integrates lithological boundaries (Kluet, Sibolga, Barus, and Tutut Formations, Toba Tuffs, and Younger Alluvium) with a local inset of the 4 survey lines and a regional Sumatra index map.',
+        fig3_tag: "QGIS • Survey Layout & Topography",
+        fig3_title: "Study Location & Geoelectrical Survey Line Design Map",
+        fig3_summary: 'Detailed layout of four NW–SE survey profiles (<code>TM01</code>–<code>TM04</code>) across topographic contour elevations ranging from 240 to 340 m asl.',
+        fig3_extra: '<strong>Technical Notes:</strong> Compiled in QGIS using BRIN (2008) acquisition coordinates, Indonesian Topographic Base Maps (BIG 1:50,000 scale), DEMNAS, and OpenStreetMap in WGS 84 / UTM Zone 47N (EPSG:32647).',
+        fig4_tag: "Results Seminar • Scientific Poster",
+        fig4_title: "Undergraduate Thesis Scientific Poster (TM01–TM04)",
+        fig4_summary: 'Comprehensive research synthesis displaying integrated 2D inversion sections for lines <code>TM01</code> through <code>TM04</code> alongside the <code>K01</code>–<code>K02</code> prospect correlation map.',
+        fig4_extra: '<strong>Technical Notes:</strong> Synthesizes cross-line comparisons (<code>TM01</code>–<code>TM04</code>), the geophysical anomaly correlation map, and the quantitative 8-zone interpretation table presented at the ITERA Geophysical Engineering Results Seminar.',
+        sec3_label: "03 // Education & Experience",
+        sec3_title: "Academic & Organizational Background",
+        exp1_title: "B.Sc. in Geophysical Engineering",
+        exp1_period: "Graduated 2026",
+        exp1_desc: "Completed undergraduate studies with a thesis focused on integrating 2D Electrical Resistivity Tomography (ERT) and Induced Polarization (IP) for iron ore mineralization exploration.",
+        exp2_title: "Field Internship (KP) — 1D VES Data Processing",
+        exp2_period: "Undergraduate Program",
+        exp2_org: "1D Geoelectrical Modeling (IPI2WIN)",
+        exp2_desc: 'Processed 1D <em>Vertical Electrical Sounding</em> (VES) field measurements and performed layered-earth curve matching in <strong>IPI2WIN</strong> to estimate subsurface layer depths and thicknesses.',
+        exp3_title: "Executive Board Member (BPH)",
+        exp3_desc: "Actively served on the daily executive board of the Geophysical Engineering Student Association, supporting academic events, organizational coordination, and program documentation.",
+        sec4_label: "04 // Technical Software",
+        sec4_title: "Data Processing & Mapping Skills",
+        sk1_desc: '2D inversion of <em>Electrical Resistivity Tomography</em> (ERT) and <em>Induced Polarization</em> (IP) datasets with topography correction.',
+        sk2_desc: '1D <em>Vertical Electrical Sounding</em> (VES) curve inversion and layered-earth modeling for subsurface stratigraphy identification.',
+        sk3_desc: 'Geological map digitization, DEM terrain analysis, spatial anomaly correlation, and cartographic map layout production (UTM).',
+        sk4_desc: 'Contour mapping, spatial data gridding, and 2D cross-sectional visualization of geophysical parameter distributions.',
+        sk5_desc: 'Field measurement tabulation, geometric factor calculation, data quality control (QC), and inversion input formatting.',
+        footer_info: '<strong style="color:#ffffff;">Kevin Halomoan Pakpahan</strong> — B.Sc. in Geophysical Engineering (ITERA)<br />Email: <a href="mailto:kevinhalomoanpakpahan@gmail.com">kevinhalomoanpakpahan@gmail.com</a> • South Lampung, Lampung, Indonesia',
+        btn_send_email: "Send Email",
+        btn_close: "Close &times;",
+        cv_modal_title: "ATS Resume Summary (Ready to Save as PDF / Print)",
+        cv_btn_save: "Save / Print PDF",
+        cv_sub: "Bachelor of Science (B.Sc.) in Geophysical Engineering • South Lampung, Lampung Province, Indonesia<br />Email: kevinhalomoanpakpahan@gmail.com",
+        cv_h_summary: "Professional Summary",
+        cv_summary: 'Geophysical Engineering graduate from Institut Teknologi Sumatera (ITERA) with hands-on technical proficiency in geoelectrical data acquisition and processing (2D ERT, <em>Induced Polarization</em>, and 1D VES) as well as geological-spatial mapping using RES2DINV, IPI2WIN, QGIS, Surfer, and Microsoft Excel.',
+        cv_h_edu: "Education",
+        cv_edu: '<strong>Institut Teknologi Sumatera (ITERA)</strong> — B.Sc. in Geophysical Engineering (Faculty of Industrial Technology)<br /><em>Undergraduate Thesis:</em> Application of Electrical Resistivity Tomography and Induced Polarization for Identifying Iron Ore Mineralization Prospect Zones in Penuntungan Village, Aceh.',
+        cv_h_exp: "Research & Academic Experience",
+        cv_exp1: '<strong>Undergraduate Thesis Research (ERT &amp; IP — Penuntungan Village, Aceh):</strong> Pre-processed secondary BRIN geoelectrical datasets (4 Wenner-Alpha profile lines), executed topography-corrected 2D inversions in RES2DINV, and performed spatial correlation with the Kluet Formation Geological Map (UTM Zone 47N) in QGIS; delineated 8 anomaly zones including 3 candidate prospect zones (TM03_A1, TM03_A2, TM04_A1).',
+        cv_exp2: '<strong>Field Internship / Practical Work (1D Geoelectrical Data Processing):</strong> Processed and modeled <em>Vertical Electrical Sounding</em> (VES) curves in IPI2WIN to interpret subsurface layered structures.',
+        cv_exp3: '<strong>Executive Board Member (BPH), HMTG "Mayapada" ITERA (2025/2026):</strong> Coordinated the execution of work programs as well as academic and organizational initiatives within the student association.',
+        cv_h_skills: "Technical Software Proficiency",
+        cv_skills: "<strong>Geophysics &amp; Spatial Mapping:</strong> RES2DINV, IPI2WIN, QGIS, Surfer, Microsoft Excel."
+      }
+    };
+
+    var LIGHTBOX_DATA = {
+      fig1: {
+        src: "./penampang-tm04.jpg",
+        title: {
+          id: "Penampang 2D Resistivitas & Chargeability Lintasan TM 04",
+          en: "2D Resistivity & Chargeability Cross-Section (Line TM 04)"
+        },
+        desc: {
+          id: "Hasil pemodelan inversi 2D dengan efek topografi menggunakan RES2DINV (Iterasi 5). Penampang atas menunjukkan distribusi resistivitas (Abs. error = 27,5%) dan penampang bawah menunjukkan distribusi chargeability (Abs. error = 8,4%), memperlihatkan anomali konduktif dengan chargeability tinggi pada segmen tengah lintasan (zona TM04_A1).",
+          en: "Topography-incorporated 2D inversion results modeled in RES2DINV (Iteration 5). The upper section displays resistivity distribution (Abs. error = 27.5%) and the lower section displays chargeability distribution (Abs. error = 8.4%), delineating a conductive anomaly with elevated chargeability in the central segment (zone TM04_A1)."
+        }
+      },
+      fig2: {
+        src: "./peta-geologi.jpg",
+        title: {
+          id: "Peta Geologi Daerah Penelitian (Desa Penuntungan, Aceh)",
+          en: "Geological Map of the Study Area (Penuntungan Village, Aceh)"
+        },
+        desc: {
+          id: "Peta geologi regional dan lokal diolah menggunakan QGIS pada sistem koordinat WGS 84 / UTM Zone 47N (EPSG:32647), bersumber dari Peta Geologi Lembar Sidikalang dan (Sebagian) Sinabang skala 1:250.000 (Aldiss dkk., 1983) serta DEMNAS BIG.",
+          en: "Regional and local geological map compiled in QGIS under WGS 84 / UTM Zone 47N (EPSG:32647), sourced from the Geological Map of the Sidikalang and (Part of) Sinabang Quadrangle at 1:250,000 scale (Aldiss et al., 1983) and DEMNAS BIG."
+        }
+      },
+      fig3: {
+        src: "./peta-lintasan.jpg",
+        title: {
+          id: "Peta Lokasi Penelitian dan Desain Lintasan Geolistrik",
+          en: "Study Location & Geoelectrical Survey Line Design Map"
+        },
+        desc: {
+          id: "Layout desain akuisisi 4 lintasan geolistrik (TM01, TM02, TM03, TM04) di Desa Penuntungan, Aceh dengan informasi kontur topografi, jaringan sungai, jalan, titik awal-akhir lintasan, dan peta indeks.",
+          en: "Survey acquisition layout of 4 geoelectrical profile lines (TM01, TM02, TM03, TM04) in Penuntungan Village, Aceh displaying topographic contours, drainage network, roads, start/end line coordinates, and a regional index map."
+        }
+      },
+      fig4: {
+        src: "./poster-tugas-akhir.jpg",
+        title: {
+          id: "Poster Ilmiah Seminar Hasil Tugas Akhir — ITERA",
+          en: "Undergraduate Thesis Results Seminar Scientific Poster — ITERA"
+        },
+        desc: {
+          id: "Ringkasan visual keseluruhan penelitian Tugas Akhir meliputi latar belakang, tujuan, diagram alir pengolahan data, peta geologi, peta desain lintasan, penampang terpadu TM01–TM04, peta korelasi anomali, tabel 8 zona anomali, dan kesimpulan.",
+          en: "Complete visual synthesis of the undergraduate thesis covering background, objectives, processing flowchart, geological map, survey layout map, integrated TM01–TM04 sections, anomaly correlation map, 8-zone summary table, and conclusions."
+        }
+      }
+    };
+
+    var activeLightboxKey = null;
+
+    function setLanguage(lang) {
+      if (!TRANSLATIONS[lang]) return;
+      currentLang = lang;
+      var dict = TRANSLATIONS[lang];
+
+      document.documentElement.lang = lang;
+      document.title = dict.page_title;
+
+      // Update toggle buttons
+      document.getElementById("langBtnId").classList.toggle("active", lang === "id");
+      document.getElementById("langBtnEn").classList.toggle("active", lang === "en");
+
+      // Update plain text nodes
+      var textEls = document.querySelectorAll("[data-i18n]");
+      for (var i = 0; i < textEls.length; i++) {
+        var key = textEls[i].getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          textEls[i].textContent = dict[key];
+        }
+      }
+
+      // Update rich HTML nodes
+      var htmlEls = document.querySelectorAll("[data-i18n-html]");
+      for (var j = 0; j < htmlEls.length; j++) {
+        var hKey = htmlEls[j].getAttribute("data-i18n-html");
+        if (dict[hKey] !== undefined) {
+          htmlEls[j].innerHTML = dict[hKey];
+        }
+      }
+
+      // Update stateful buttons
+      var copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) copyBtn.textContent = dict.btn_copy_email;
+
+      var detailPanel = document.getElementById("detailPanel");
+      var detailBtn = document.getElementById("toggleDetailBtn");
+      if (detailPanel && detailBtn) {
+        var isPanelOpen = detailPanel.style.display !== "none";
+        detailBtn.textContent = isPanelOpen ? dict.toggle_detail_close : dict.toggle_detail_open;
+      }
+
+      for (var k = 1; k <= 4; k++) {
+        var extraBox = document.getElementById("extra-" + k);
+        var extraBtn = document.getElementById("btn-extra-" + k);
+        if (extraBox && extraBtn) {
+          extraBtn.textContent = extraBox.classList.contains("open")
+            ? dict.btn_detail_close
+            : dict.btn_detail_open;
+        }
+      }
+
+      // Update lightbox if currently open
+      if (activeLightboxKey && LIGHTBOX_DATA[activeLightboxKey]) {
+        var item = LIGHTBOX_DATA[activeLightboxKey];
+        document.getElementById("lightboxTitle").textContent = item.title[lang];
+        document.getElementById("lightboxDesc").textContent = item.desc[lang];
+      }
+
+      try {
+        localStorage.setItem("portfolio_lang", lang);
+      } catch (e) {}
+    }
+
     function copyEmail() {
       var email = "kevinhalomoanpakpahan@gmail.com";
       var btn = document.getElementById("copyEmailBtn");
+      var dict = TRANSLATIONS[currentLang];
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(email).then(function () {
-          btn.textContent = "Email Tersalin!";
-          setTimeout(function () { btn.textContent = "Salin Email"; }, 2000);
+          btn.textContent = dict.btn_email_copied;
+          setTimeout(function () {
+            btn.textContent = TRANSLATIONS[currentLang].btn_copy_email;
+          }, 2000);
         });
       } else {
-        window.prompt("Salin alamat email berikut:", email);
+        window.prompt(currentLang === "en" ? "Copy email address:" : "Salin alamat email berikut:", email);
       }
     }
 
     function toggleDetailPanel() {
       var panel = document.getElementById("detailPanel");
       var btn = document.getElementById("toggleDetailBtn");
+      var dict = TRANSLATIONS[currentLang];
       var isHidden = panel.style.display === "none";
       panel.style.display = isHidden ? "block" : "none";
-      btn.textContent = isHidden
-        ? "Sembunyikan Penjelasan Detail"
-        : "Buka Penjelasan Detail & Tabel 8 Zona Anomali";
+      btn.textContent = isHidden ? dict.toggle_detail_close : dict.toggle_detail_open;
     }
 
     function switchTab(tabId, clickedBtn) {
@@ -1200,14 +1580,18 @@
 
     function toggleExtra(extraId, btn) {
       var box = document.getElementById(extraId);
+      var dict = TRANSLATIONS[currentLang];
       var isOpen = box.classList.toggle("open");
-      btn.textContent = isOpen ? "Tutup Detail" : "Detail Teknis";
+      btn.textContent = isOpen ? dict.btn_detail_close : dict.btn_detail_open;
     }
 
-    function openLightbox(src, title, desc) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightboxTitle").textContent = title;
-      document.getElementById("lightboxDesc").textContent = desc;
+    function openLightboxByKey(key) {
+      var item = LIGHTBOX_DATA[key];
+      if (!item) return;
+      activeLightboxKey = key;
+      document.getElementById("lightboxImg").src = item.src;
+      document.getElementById("lightboxTitle").textContent = item.title[currentLang];
+      document.getElementById("lightboxDesc").textContent = item.desc[currentLang];
       document.getElementById("lightboxModal").classList.add("open");
     }
 
@@ -1217,6 +1601,9 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
+      if (id === "lightboxModal") {
+        activeLightboxKey = null;
+      }
     }
 
     function closeBackdrop(event, id) {
@@ -1226,7 +1613,6 @@
     }
 
     function downloadOrPrintCv() {
-      // Cek apakah file CV_Kevin_Halomoan_Pakpahan.pdf tersedia di folder yang sama; jika tidak, buka dialog Simpan sebagai PDF
       fetch("./CV_Kevin_Halomoan_Pakpahan.pdf", { method: "HEAD" })
         .then(function (res) {
           if (res.ok) {
@@ -1251,6 +1637,16 @@
         closeModal("cvModal");
       }
     });
+
+    // Initialize saved language preference if available
+    (function initLanguage() {
+      try {
+        var saved = localStorage.getItem("portfolio_lang");
+        if (saved === "en" || saved === "id") {
+          setLanguage(saved);
+        }
+      } catch (e) {}
+    })();
   </script>
 </body>
 </html>
